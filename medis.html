@@ -207,7 +207,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="gib" data-k="sanguinamento gastrointestinale emorragia gastrica stomaco esofago ulcera melena ematemesi forrest clip endoscopia gastroscopia pantoprazol erythromycin protamin konakion ppsb beriplex antagonizzare ripresa anticoagulazione eparina heparin clexane apixaban eliquis marcumar ferinject ferro trasfusione blutung magenblutung gi-blutung"><span class="k emo">Emergenza</span><span class="t">Sanguinamento GI</span><span class="s">Subito · antagonisti · ripresa anticoag.</span></button>
     <button class="tile" data-go="vhf" data-k="fibrillazione atriale vorhofflimmern amiodarone cordarex anticoagulazione cardioversione landiolol landiololo rapibloc frequenza"><span class="k rit">Ritmo</span><span class="t">Fibrillazione atriale</span><span class="s">Amiodarone · Landiolol · anticoag.</span></button>
     <button class="tile" data-go="brady" data-k="bradicardia bradykardie blocco av av-block avb mobitz wenckebach asistolia pausa isoprenalin isoprenalina isuprel atropin atropina pacing schrittmacher pacemaker fili epicardici frequenza bassa"><span class="k rit">Ritmo</span><span class="t">Bradicardia</span><span class="s">Blocco AV · Isoprenalin · pacing</span></button>
-    <button class="tile" data-go="bronchi" data-k="bronchi asma asthma astma copd bpco ostruttiva broncospasmo riacutizzazione exazerbation sibili salbutamol salbutamolo ipratropium ipratropio terbutalin terbutalina bricanyl magnesium magnesio prednisolon cortisone niv ventilazione inalatori spiolto trelegy trimbow symbicort budesonid formoterol amoxicillin clavulansäure"><span class="k res">Respiro</span><span class="t">Bronchi</span><span class="s">Asma · COPD · Terbutalin · NIV</span></button>
+    <button class="tile" data-go="bronchi" data-k="bronchi sedazione propofol etomidat esketamin laringospasmo asma asthma astma copd bpco ostruttiva broncospasmo riacutizzazione exazerbation sibili salbutamol salbutamolo ipratropium ipratropio terbutalin terbutalina bricanyl magnesium magnesio prednisolon cortisone niv ventilazione inalatori spiolto trelegy trimbow symbicort budesonid formoterol amoxicillin clavulansäure"><span class="k res">Respiro</span><span class="t">Bronchi</span><span class="s">Asma · COPD · Terbutalin · NIV</span></button>
     <button class="tile" data-go="endo" data-k="endocardite vancomicina emocolture tdm livello"><span class="k inf">Infezione</span><span class="t">Endocardite</span><span class="s">Emocolture · vancomicina + livelli</span></button>
     <button class="tile" data-go="dia" data-k="diarrea clostridium difficile vancomicina loperamide fidaxomicina"><span class="k inf">Infezione</span><span class="t">Diarrea · C. diff</span><span class="s">Vanco p.o. · loperamide</span></button>
     <button class="tile" data-go="abx" data-k="antibiotici antibiotico antibiose abx schema cefazolin flucloxacillin penicillin ampicillin unacid sulbactam piperacillin tazobac tazobactam meropenem ceftriaxon clarithromycin linezolid rifampicin daptomycin gentamicin metronidazol clindamycin vancomycin profilassi polmonite pneumonia urinario hwi addome sepsi mediastinite sternale mrsa mssa stafilococchi enterococco endocardite"><span class="k inf">Infezione</span><span class="t">Antibiotici</span><span class="s">Schemi per patogeno · dosi · GFR &lt; 30</span></button>
@@ -825,6 +825,33 @@ tr.flr td{border-top:0;padding-top:0}
         <div class="prep">non diluito, solo s.c. · se non basta 0,5 mg = 1 ml · ripeti dopo 15–20 min · max. 4×/Tag · no con tachiaritmia/VHF, HOCM, ipertiroidismo · cautela dopo infarto recente, vizio mitralico, WPW · K⁺, glicemia, lattato</div>
         <div class="ren same">invariato</div></div>
       <p class="fixbox">Theophyllin: non nell'acuto (più effetti collaterali, nessun beneficio) · sedativi solo con l'Anästhesie.</p>
+    </div>
+    <div class="blk alert">
+      <h3>Broncospasmo da sedazione</h3>
+      <p class="prep"><b>Perché:</b> sedazione troppo leggera → riflesso vagale (tubo, secreto, aspirazione) → M3 → bronchi stretti. Più raro: istamina da allergia, o solfiti in alcuni Propofol. Etomidat non protegge dal riflesso.</p>
+      <ol class="steps">
+        <li><div class="nm">Stop stimolo e farmaco · O₂ 15 l/min · chiama l'Anästhesie</div>
+          <div class="prep">sibili, espirio lungo, capnografia a pinna di squalo · stridor inspiratorio = laringospasmo: Esmarch + maschera stretta con PEEP</div></li>
+        <li><div class="nm">RR ↓, rash, gonfiore o torace muto = Anafilassi</div>
+          <div class="prep">Adrenalin subito → <a class="x" href="#ana">Anafilassi</a></div></li>
+        <li><div class="nm">Salbutamol + Ipratropiumbromid</div>
+          <div class="dose">2,5 mg + 0,5 mg nebulizzati</div>
+          <div class="prep">in 3 ml NaCl 0,9 %, O₂ 6–8 l/min · ripeti dopo 20 min</div>
+          <div class="ren same">invariati</div></li>
+        <li><div class="nm">Troppo leggero, senza allergia: approfondisci (Anästhesie)</div>
+          <div class="prep"><b>RR sist. ≥ 100:</b> Propofol 1 % 20 mg i.v. = 2 ml non diluito</div>
+          <div class="prep"><b>RR sist. &lt; 100:</b> Esketamin 0,5 mg/kg i.v. = <span class="c" data-c="eskeB"></span> in 1 min · Ketanest S 50 mg/2 ml ad 10 ml NaCl 0,9 % → 5 mg/ml · attenzione ischemia, tachicardia</div>
+          <div class="ren same">invariati</div></li>
+        <li><div class="nm">Non passa: Magnesiumsulfat</div>
+          <div class="dose">2 g i.v. in 20 min, una volta</div>
+          <div class="prep">in 100 ml NaCl 0,9 % = 300 ml/h · ipotensione</div>
+          <div class="ren">1 g, poi Mg sierico</div></li>
+        <li><div class="nm">Prednisolon (Prednisolut)</div>
+          <div class="dose">50 mg i.v. lento</div>
+          <div class="prep">sciolto nel solvente allegato · effetto dopo 4 Std.: evita la ricaduta</div>
+          <div class="ren same">invariato</div></li>
+      </ol>
+      <p class="fixbox"><b>Prevenire (asma, COPD):</b> Salbutamol 4 Hübe con distanziatore 20 min prima · Propofol senza solfiti.</p>
     </div>
     <div class="blk">
       <h3>COPD · in più</h3>
@@ -2357,6 +2384,7 @@ tr.flr td{border-top:0;padding-top:0}
     eto015:function(w){return n(0.15*w,1)+' mg = '+n(0.075*w,1)+' ml';},
     eto005:function(w){return n(0.05*w,1)+' mg = '+n(0.025*w,1)+' ml';},
     eskeP:function(w){return n(0.25*w,1)+' mg = '+n(0.05*w,1)+' ml';},
+    eskeB:function(w){return n(0.5*w,1)+' mg = '+n(0.1*w,1)+' ml';},
     eto03:function(w){return n(0.3*w,1)+' mg = '+n(0.15*w,1)+' ml';},
     prop2:function(w){return n(r(2*w,10))+' mg = '+n(r(2*w,10)/10)+' ml';},
     prop1:function(w){return n(r(w,10))+' mg = '+n(r(w,10)/10)+' ml';},
@@ -2526,6 +2554,10 @@ tr.flr td{border-top:0;padding-top:0}
     ['Spiolto Respimat','2 puff 1×/d','GFR ≤ 50: monitora',1,'bronchi'],
     ['Trelegy / Trimbow','1 inal. 1×/d / 2 puff 2×/d','invariati',0,'bronchi'],
     ['Salbutamol + Ipratropiumbromid (asma, COPD)','2,5 mg + 0,5 mg nebulizzati ogni 20 min × 3, poi ogni 4 h','invariati',0,'bronchi'],
+    ['Propofol (broncospasmo da sedazione)','20 mg i.v. = 2 ml di 1 %, solo RR sist. ≥ 100 e senza allergia','invariato',0,'bronchi'],
+    ['Esketamin (broncospasmo da sedazione)','0,5 mg/kg i.v. in 1 min (5 mg/ml), se RR sist. < 100','invariato',0,'bronchi'],
+    ['Magnesiumsulfat (broncospasmo da sedazione)','2 g in 100 ml NaCl 0,9 % in 20 min, una volta','1 g, poi Mg sierico',1,'bronchi'],
+    ['Prednisolon (broncospasmo da sedazione)','50 mg i.v. lento','invariato',0,'bronchi'],
     ['Terbutalin (Bricanyl)','0,25 mg s.c. (max. 0,5 mg) · ripeti dopo 15–20 min · max. 4×/Tag','invariato',0,'bronchi'],
     ['Prednisolon (asma)','50 mg p.o. 1-0-0 per 5 Tage, stop senza scalare','invariato',0,'bronchi'],
     ['Prednisolon (COPD)','40 mg p.o. 1-0-0 per 5 Tage, stop senza scalare','invariato',0,'bronchi'],
