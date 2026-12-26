@@ -86,6 +86,10 @@ ol.steps>li:first-child::before{top:0}
 .gl{border:0;background:none;padding:4px 0;margin:-4px 0;font-weight:700;color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
 /* .pl = nome di farmaco già evidente: cliccabile, ma senza stile proprio */
 .gl.pl{color:inherit;font-weight:inherit;text-decoration:none;text-align:left}
+.gl{letter-spacing:inherit;text-transform:inherit;text-align:left}
+.ren .gl,.fixbox .gl,.ft .gl{color:inherit}
+.gl.gaz{font-weight:600;color:var(--ink);border-bottom:1px dotted var(--muted);padding:0;margin:0}
+#gld .gp{margin:10px 0 0}
 .gl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #gld{width:min(560px,calc(100% - 24px));max-height:80vh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:14px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
 #gld::backdrop{background:rgba(10,15,22,.5)}
@@ -2714,9 +2718,9 @@ tr.flr td{border-top:0;padding-top:0}
   }
   window.addEventListener('hashchange',show);
 
-  /* Parole con spiegazione. Nuova parola: una voce qui + <button type="button" class="gl" data-gl="chiave" aria-haspopup="dialog">Parola</button> nel testo */
+  /* Parole con spiegazione. Nuova parola: basta una voce qui. w = tutte le forme del nome (diventano cliccabili ovunque da sole), p = pagina di riferimento */
   var GL = {
-    thia:{t:'Thiamin (Vitamin B1)', h:
+    thia:{w:'Thiamin|Tiamina', p:'ast', t:'Thiamin (Vitamin B1)', h:
       '<p><b>Dalla subito, senza misurare il livello:</b> il risultato arriva tardi e un valore normale non esclude la carenza.</p>'+
       '<p><b>A chi:</b> tutti i ricoverati che bevono molto · soprattutto se mangiano poco, vomitano, sono in astinenza o ricevono Glucose.</p>'+
       '<div class="rx"><div class="nm">Profilassi</div><div class="dose">100 mg i.v. 1-1-1</div>'+
@@ -2728,7 +2732,7 @@ tr.flr td{border-top:0;padding-top:0}
       '<p><b>Mg²⁺ ↓</b> → correggi, se no Thiamin funziona male.</p>'+
       '<p><b>Rischio:</b> reazione allergica, rara → lenta, osserva.</p>'+
       '<p class="fixbox">Carenza anche senza alcol: Furosemid ad alte dosi da tempo, dialisi, malnutrizione.</p>'},
-    bupre:{t:'Buprenorphin · analgesia dal μ, col limitatore', h:
+    bupre:{w:'Buprenorphin|Temgesic|Norspan|Transtec', p:'calc', t:'Buprenorphin · analgesia dal μ, col limitatore', h:
       '<p><b>Temgesic</b> (s.l., i.v.) · <b>Norspan</b> (Pflaster 7 Tage) · <b>Transtec</b> (Pflaster 3–4 Tage) · Subutex, Suboxone, Buvidal (sostituzione).</p>'+
       '<div class="tbl" style="margin:0 0 8px"><table><thead><tr><th></th><th>μ</th><th>κ</th></tr></thead><tbody><tr><td class="d">Morphin, Fentanyl</td><td class="d">accende 100 %</td><td class="d">quasi niente</td></tr><tr><td class="d">Nalbuphin</td><td class="d"><b>spegne</b></td><td class="d"><b>accende</b></td></tr><tr><td class="d">Buprenorphin</td><td class="d"><b>accende a metà</b></td><td class="d"><b>spegne</b></td></tr></tbody></table></div>'+
       '<p><b>μ</b> (μ2): analgesia forte, <b>respiro ↓</b>, stipsi · <b>κ</b>: analgesia, sedazione, disforia, respiro quasi intatto.</p>'+
@@ -2739,7 +2743,7 @@ tr.flr td{border-top:0;padding-top:0}
       '<p><b>Quando:</b> dolore cronico, Pflaster, reni malati, sostituzione.</p>'+
       '<div class="rx"><div class="nm">Buprenorphin s.l.</div><div class="dose">0,2 mg s.l. ogni 8 Std.</div><div class="prep">non deglutire · mai con Benzodiazepin senza sorveglianza: il tetto non protegge</div><div class="ren">invariato, con cautela</div></div>'+
       '<p class="fixbox">Pflaster prima dell\'OP: non toglierlo da sola → Anestesia.</p>'},
-    nalbu:{t:'Nalbuphin · analgesia dal κ, freno sul μ', h:
+    nalbu:{w:'Nalbuphin|Nalpain', p:'calc', t:'Nalbuphin · analgesia dal κ, freno sul μ', h:
       '<p><b>Nalpain, Nubain</b> (10 mg/ml) · solo iniezione, dura 3–6 Std.</p>'+
       '<div class="tbl" style="margin:0 0 8px"><table><thead><tr><th></th><th>μ</th><th>κ</th></tr></thead><tbody><tr><td class="d">Morphin, Fentanyl</td><td class="d">accende 100 %</td><td class="d">quasi niente</td></tr><tr><td class="d">Nalbuphin</td><td class="d"><b>spegne</b></td><td class="d"><b>accende</b></td></tr><tr><td class="d">Buprenorphin</td><td class="d"><b>accende a metà</b></td><td class="d"><b>spegne</b></td></tr></tbody></table></div>'+
       '<p><b>μ</b> (μ2): analgesia forte, <b>respiro ↓</b>, stipsi · <b>κ</b>: analgesia, sedazione, disforia, respiro quasi intatto.</p>'+
@@ -2749,7 +2753,7 @@ tr.flr td{border-top:0;padding-top:0}
       '<p><b>Dopo Nalbuphin</b> Fentanyl e Morphin funzionano meno per alcune ore.</p>'+
       '<div class="rx"><div class="nm">Nalbuphin i.v.</div><div class="dose">0,1 mg/kg i.v. lento, max. 20 mg/dose</div><div class="prep">controindicato: altri oppioidi, Leberschaden, grave Niereninsuffizienz · dopo oppioidi: off-label, <b>solo Anestesia</b></div><div class="ren">non dare</div></div>'+
       '<p class="fixbox">In reparto, respiro ↓ da oppioidi → Naloxon 0,1 mg i.v. ogni 2 min + chiama. Dura solo 30–60 min: sorveglia.</p>'},
-    sulfo:{t:'Sulfonilurea (Sulfonylharnstoffe)', h:
+    sulfo:{w:'Sulfonilurea|Sulfoniluree|Sulfonylharnstoffe?', p:'glu', t:'Sulfonilurea (Sulfonylharnstoffe)', h:
       '<p><b>Cos\'è:</b> compresse per il diabete tipo 2: Glimepirid (Amaryl), Glibenclamid, Gliclazid.</p>'+
       '<p><b>Come agisce:</b> chiude i canali del K⁺ delle cellule β → il pancreas libera insulina <b>anche con glicemia bassa</b>.</p>'+
       '<p><b>Perché è pericolosa:</b> dura ≥ 24 Std. · dopo il glucosio la glicemia <b>ricade</b>.</p>'+
@@ -2760,21 +2764,21 @@ tr.flr td{border-top:0;padding-top:0}
       '<div class="prep">con Oberarzt · blocca il rilascio di insulina · off-label · può dare bradicardia</div>'+
       '<div class="ren">Octreotid invariato · Glimepirid, Glibenclamid: controindicati → Insulin</div></div>'+
       '<p class="fixbox">GlucaGen aiuta poco: stimola anche altra insulina.</p>'},
-    macrogol:{t:'Macrogol · come agisce', h:
+    macrogol:{w:'Macrogol|Movicol', p:'cac', t:'Macrogol · come agisce', h:
       '<p><b>Ammorbidisce</b> (osmotico): trattiene la sua acqua fino al colon.</p>'+
       '<p><b>1 ·</b> Non viene assorbito né fermentato: poco gas.</p>'+
       '<p><b>2 ·</b> Le feci diventano più morbide e voluminose.</p>'+
       '<p><b>3 ·</b> Il volume distende la parete → riflesso di evacuazione.</p>'+
       '<p><b>Perché 1–2 Tage:</b> deve percorrere tutto l\'intestino e mescolarsi con le feci dure.</p>'+
       '<p class="fixbox">Funziona preso ogni giorno, non al bisogno.</p>'},
-    laxoberal:{t:'Laxoberal · come agisce', h:
+    laxoberal:{w:'Laxoberal|Natriumpicosulfat', p:'cac', t:'Laxoberal · come agisce', h:
       '<p><b>Fa contrarre il colon</b> (stimolante). Natriumpicosulfat è un profarmaco.</p>'+
       '<p><b>1 ·</b> Passa inattivo stomaco e tenue, quasi senza essere assorbito.</p>'+
       '<p><b>2 ·</b> Nel colon i batteri lo attivano (BHPM).</p>'+
       '<p><b>3 ·</b> BHPM stimola la peristalsi e richiama acqua e sali nel lume → rischio K⁺ ↓.</p>'+
       '<p><b>Perché 10–12 Std.:</b> è il viaggio fino al colon + l\'attivazione → dose la sera, effetto al mattino.</p>'+
       '<p class="fixbox">Gli antibiotici possono indebolirlo: meno batteri che lo attivano.</p>'},
-    ogilvie:{t:'Sindrome di Ogilvie', h:
+    ogilvie:{w:'Ogilvie', p:'cac', t:'Sindrome di Ogilvie', h:
       '<p><b>Cos\'è:</b> colon molto dilatato <b>senza ostacolo meccanico</b> (pseudo-ostruzione acuta).</p>'+
       '<p><b>Chi:</b> anziano, allettato, post-OP · oppioidi, anticolinergici, K⁺/Mg²⁺ ↓, sepsi.</p>'+
       '<p><b>Segni:</b> addome disteso e timpanico in giorni · un po\' di gas o diarrea non la esclude.</p>'+
@@ -2787,12 +2791,33 @@ tr.flr td{border-top:0;padding-top:0}
       '<p><b>4 ·</b> Fallisce → decompressione endoscopica, poi chirurgia.</p>'}
   };
   var gld=document.getElementById('gld'), glBack=null;
+  var GLK=Object.keys(GL), GLR=new RegExp('(^|[^A-Za-zÀ-ÿ])('+GLK.map(function(k){return GL[k].w;}).join('|')+')(?![A-Za-zÀ-ÿ])','gi');
+  function glKey(w){ return GLK.filter(function(k){ return new RegExp('^(?:'+GL[k].w+')$','i').test(w); })[0]; }
+  function glBtn(k,txt,cls){ var b=document.createElement('button'); b.type='button'; b.className=cls; b.setAttribute('data-gl',k); b.setAttribute('aria-haspopup','dialog'); b.textContent=txt; return b; }
+  /* rende cliccabile ogni parola di GL dentro root; già evidente (grassetto, titolo) = senza sottolineatura */
+  function glLink(root,skip){
+    root.querySelectorAll('#aztb td:first-child a').forEach(function(a){
+      GLR.lastIndex=0; var x=GLR.exec(a.textContent); if(x) a.replaceWith(glBtn(glKey(x[2]),a.textContent,'gl pl gaz')); });
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), L=[], t;
+    while((t=tw.nextNode())){ var p=t.parentElement; if(p&&!p.closest('button,a,script,style,label,input,svg,.fo2')){ GLR.lastIndex=0; if(GLR.test(t.data)) L.push(t); } }
+    L.forEach(function(t){
+      var p=t.parentElement, cls=p.closest('b,strong,.nm,.dose,h2,h3,th')?'gl pl':'gl', out=document.createElement('span'), i=0, x, k, a, s=t.data;
+      GLR.lastIndex=0;
+      while((x=GLR.exec(s))){ k=glKey(x[2]); a=x.index+x[1].length; if(k===skip) continue;
+        out.appendChild(document.createTextNode(s.slice(i,a))); out.appendChild(glBtn(k,x[2],cls)); i=a+x[2].length; }
+      if(i){ out.appendChild(document.createTextNode(s.slice(i))); t.replaceWith(out); }
+    });
+  }
+  document.querySelectorAll('.page:not(#home)').forEach(function(p){ glLink(p); });
   function glClose(){ if(gld.open) gld.close(); }
   document.addEventListener('click',function(ev){
     var b=ev.target.closest ? ev.target.closest('.gl') : null;
     if(b){ var g=GL[b.getAttribute('data-gl')]; if(!g) return;
-      glBack=b; document.getElementById('gld-t').textContent=g.t; document.getElementById('gld-b').innerHTML=g.h;
-      gld.showModal(); gld.scrollTop=0; return; }
+      var k=b.getAttribute('data-gl'), bd=document.getElementById('gld-b'), pg=document.getElementById(g.p);
+      if(!gld.open) glBack=b;
+      document.getElementById('gld-t').textContent=g.t; bd.innerHTML=g.h; glLink(bd,k);
+      if(pg&&curId!==g.p) bd.insertAdjacentHTML('beforeend','<p class="gp"><a class="x" href="#'+g.p+'">Apri la sezione '+pg.getAttribute('data-t')+'</a></p>');
+      if(!gld.open) gld.showModal(); gld.scrollTop=0; return; }
     if(ev.target===gld) glClose();
   });
   document.getElementById('gld-x').addEventListener('click',glClose);
