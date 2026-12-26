@@ -193,7 +193,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="sed" data-k="analgosedazione sedazione etomidato etomidat propofol midazolam fentanyl esketamin ketanest noradrenalina bolo cardioversione defibrillazione shock pacing esterno transcutaneo schrittmacher digiuno nüchtern tee"><span class="k pro">Procedura</span><span class="t">Analgosedazione</span><span class="s">Pacing · cardioversione · TEE</span></button>
     <button class="tile" data-go="ak" data-k="anticoagulazione antikoagulation clexane enoxaparin enoxaparina eparina heparin heparin-natrium perfusor profilassi prophylaxe terapeutica therapeutisch ptt anti-xa hit apixaban eliquis rivaroxaban xarelto noak pausa pre operatoria intervento"><span class="k pro">Procedura</span><span class="t">Anticoagulazione</span><span class="s">Profilassi · terapeutica · Perfusor · pausa</span></button>
     <button class="tile" data-go="ms" data-k="magensonde sondino naso gastrico"><span class="k pro">Procedura</span><span class="t">Sondino gastrico</span><span class="s">Controindicazioni</span></button>
-    <button class="tile" data-go="form" data-k="formulazione formulierung darreichungsform brausetabletten brause effervescente sodio natrium edemi ödeme aszites herzinsuffizienz diuretici paracetamol metamizol novalgin fosfomycin kalinor kalium triturare zerstoßen mörsern retard magensaftresistent capsula kapsel sonda magensonde metoprololsuccinat beloc zok pantoprazol dabigatran pradaxa rivaroxaban xarelto amiodaron glucose nacl diluizione"><span class="k ref">Riferimento</span><span class="t">Formulazione</span><span class="s">Sodio nascosto · triturare · diluire</span></button>
+    <button class="tile" data-go="form" data-k="intramuscolare intramuskulär sottocutaneo subkutan deltoide coscia ematoma glucagen adrenalin olanzapin formulazione formulierung darreichungsform brausetabletten brause effervescente sodio natrium edemi ödeme aszites herzinsuffizienz diuretici paracetamol metamizol novalgin fosfomycin kalinor kalium triturare zerstoßen mörsern retard magensaftresistent capsula kapsel sonda magensonde metoprololsuccinat beloc zok pantoprazol dabigatran pradaxa rivaroxaban xarelto amiodaron glucose nacl diluizione"><span class="k ref">Riferimento</span><span class="t">Formulazione</span><span class="s">Sodio nascosto · triturare · i.m. o s.c.</span></button>
     <button class="tile" data-go="lang" data-k="effetti a lungo termine cronici langzeit nebenwirkungen langzeittherapie prednisolon cortisone kortison scalare ausschleichen soppressione surrene nebennierenrinde nebenniere addison krise hydrocortison cortisol amiodaron cordarex polmone lunge fibrosi tiroide schilddrüse tsh cornea occhi fegato linezolid trombocitopenia pantoprazol magnesio b12"><span class="k ref">Riferimento</span><span class="t">Effetti a lungo termine</span><span class="s">Prednisolon scalare · Amiodaron · controlli</span></button>
     <button class="tile" data-go="pp" data-k="per piacere abitudini senza evidenza non fondate miti falso macrogol movicol acqua bicchieri"><span class="k ref">Riferimento</span><span class="t">Per piacere</span><span class="s">Abitudini sui farmaci senza evidenza</span></button>
     <button class="tile" data-go="az" data-k="farmaci elenco a-z dosi renale gfr insufficienza"><span class="k ref">Riferimento</span><span class="t">Farmaci A–Z</span><span class="s">Tutte le dosi · GFR &lt; 30</span></button>
@@ -1586,6 +1586,21 @@ tr.flr td{border-top:0;padding-top:0}
         <div class="ren">CrCl 15–29: 15 mg 1-0-0 · &lt; 15: non dare</div></div>
     </div>
     <div class="blk">
+      <h3>i.m. o s.c.?</h3>
+      <p><b>s.c. solo se la Fachinfo lo permette</b> → allora meglio s.c.: meno ematomi.</p>
+      <p><b>Heparin terapeutica, NOAK, Marcumar</b> → evita i.m. (Hämatom, Kompartmentsyndrom). Eccezione: Adrenalin nell'Anaphylaxie.</p>
+      <p><b>Sospetto infarto</b> → evita i.m.: CK ↑ falsa.</p>
+      <div class="rx"><div class="nm">GlucaGen (1 mg + 1 ml solvente)</div><div class="dose">1 mg s.c. o i.m.</div>
+        <div class="prep">stessa dose · il grasso non è un problema</div>
+        <div class="ren same">invariato</div></div>
+      <div class="rx"><div class="nm">Adrenalin (1 mg/ml) · Anaphylaxie</div><div class="dose">0,5 mg = 0,5 ml i.m. nella coscia</div>
+        <div class="prep">laterale, a metà · mai s.c.: assorbimento lento · <b>coscia meglio del Deltoideus</b> · obeso: ago lungo, premi bene · dubbio → inietta subito, ripeti dopo 5 Min.</div>
+        <div class="ren same">invariato</div></div>
+      <div class="rx"><div class="nm">Olanzapin (Zyprexa 10 mg)</div><div class="dose">10 mg solo i.m.</div>
+        <div class="prep">mai s.c. né i.v. · preparazione → <a class="x" href="#delir">Delir</a></div>
+        <div class="ren same">invariato</div></div>
+    </div>
+    <div class="blk">
       <h3>Solo in Glucose 5 %</h3>
       <div class="rx"><div class="nm">Amiodaron (Amp. 150 mg/3 ml)</div><div class="dose">5 mg/kg in 250 ml Glucose 5 % in 30 min</div>
         <div class="prep">mai in NaCl 0,9 % · schema → <a class="x" href="#vhf">Fibrillazione atriale</a></div>
@@ -2411,7 +2426,7 @@ tr.flr td{border-top:0;padding-top:0}
     ['Etomidato','sedazione 0,1 mg/kg · cardioversione 0,15 mg/kg · RSI 0,3 mg/kg (2 mg/ml)','invariato',0,'sed'],
     ['Fenilefrina','bolo 50–100 (–200) µg ogni 2 min · 0,15–0,5 µg/kg/min','invariata',0,'sam','phen'],
     ['Fidaxomicina','200 mg 1-0-1 × 10 gg','invariata',0,'dia'],
-    ['Glucagone (GlucaGen)','1 mg i.m.','invariato',0,'glu'],
+    ['Glucagone (GlucaGen)','1 mg i.m. o s.c.','invariato',0,'glu'],
     ['Glucosio 40 % / 20 %','20–40 ml / 100 ml · poi G10 % 100 ml/h','invariato · monitora più a lungo',0,'glu'],
     ['Actrapid s.c. (correzione)','10–11,9 → 2 IE · 12–13,9 → 4 · 14–16,9 → 6 · 17–19,9 → 8 · ≥ 20 → 10 IE','metà dose',1,'glu'],
     ['Actrapid Perfusor','50 IE/50 ml · chetoacidosi 0,1 IE/kg/h','invariato',0,'glu','ins'],
