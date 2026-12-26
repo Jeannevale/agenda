@@ -1,7 +1,7 @@
 /* Agenda di turno: l'app resta salvata sul telefono e si apre subito, anche
    senza rete. A ogni apertura controlla in sottofondo se c'e' una versione
    nuova: se c'e', la salva e avvisa la pagina. */
-const CACHE = "agenda-v88";
+const CACHE = "agenda-v89";
 const CORE = ["./", "./index.html", "./medis.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 /* true quando la pagina aperta e' piu' vecchia di quella appena scaricata */
 let nuova = false;
@@ -15,7 +15,7 @@ self.addEventListener("message", (e) => {
 });
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -34,6 +34,22 @@ self.addEventListener("fetch", (e) => {
   const nostro = url.origin === self.location.origin;
   const caratteri = /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!nostro && !caratteri) return;
+  /* i Medis contengono dosi: prima la versione in rete, quella salvata solo
+     se la rete manca o non risponde entro 3 secondi */
+  if (nostro && url.pathname.endsWith("/medis.html")) {
+    e.respondWith((async () => {
+      const c = await caches.open(CACHE);
+      const rete = fetch("./medis.html", { cache: "no-cache" }).then(async (res) => {
+        if (!res.ok) return null;
+        await c.put("./medis.html", res.clone());
+        return res;
+      }).catch(() => null);
+      e.waitUntil(rete);
+      const presto = await Promise.race([rete, new Promise((ok) => setTimeout(ok, 3000, null))]);
+      return presto || (await c.match("./medis.html")) || (await rete) || new Response("Offline", { status: 503 });
+    })());
+    return;
+  }
   const chiave = pagina ? "./index.html" : req;
 
   if (pagina) nuova = false;
