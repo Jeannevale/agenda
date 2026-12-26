@@ -584,12 +584,10 @@ tr.flr td{border-top:0;padding-top:0}
         <div class="prep">1 mg = 100 IE · max. 80 mg = 8.000 IE 1-0-1 in reparto · Fertigspritze 40, 60, 80 mg</div>
         <div class="ren">CrCl 15–29 ml/min: 1 mg/kg s.c. 1-0-0 = <b data-c="enoxB"></b> · Anti-Xa 4 h dopo la 3ª dose, target 0,5–1,0 IE/ml · CrCl &lt; 15 ml/min: Heparin-Natrium Perfusor</div></div>
       <div class="rx"><div class="nm">Heparin-Natrium s.c.</div>
-        <div class="prep"><b>3×/Tag:</b></div>
-        <div class="dose">7.500 IE per dose = 0,3 ml · s.c. 1-1-1 (22.500 IE/Tag)</div>
-        <div class="prep">dose iniziale, poi secondo pTT</div>
-        <div class="prep"><b>2×/Tag · trombosi venosa, embolia polmonare, non dopo l'OP:</b></div>
-        <div class="dose">1ª dose 333 IE/kg = <span class="c" data-c="hepSC1"></span> · poi 250 IE/kg per dose, 1-0-1 = <span class="c" data-c="hepSC2"></span></div>
-        <div class="prep">25.000 IE/ml · <b>pTT 6 h dopo la 2ª dose</b> · solo con Oberarzt, se Perfusor e Enoxaparin non possibili · dopo l'OP meglio il Perfusor: si può fermare</div>
+        <div class="dose">per dose: 250 IE/kg = <span class="c" data-c="hepSC2"></span></div>
+        <div class="dose">2 dosi al giorno (1-0-1) = <span class="c" data-c="hepSCd"></span></div>
+        <div class="prep">solo la 1ª dose è più alta: 333 IE/kg = <b data-c="hepSC1"></b></div>
+        <div class="prep">25.000 IE/ml · pTT 6 h dopo la 2ª dose · trombosi venosa, embolia polmonare · solo con Oberarzt, se Perfusor e Enoxaparin non possibili · dopo l'OP: Perfusor</div>
         <div class="ren same">invariato</div></div>
     </div>
 
@@ -627,6 +625,31 @@ tr.flr td{border-top:0;padding-top:0}
         <li><b>K⁺</b> 2×/settimana con Heparin-Natrium &gt; 7 Tage: l'eparina abbassa l'aldosterone (attenzione con diabete, ACE-inibitori, Kalinor)</li>
         <li>Hb e segni di sanguinamento ogni giorno con dose terapeutica</li>
       </ul>
+    </div>
+
+    <div class="blk">
+      <h3>Terapeutica · cosa dicono le linee guida</h3>
+      <div class="rx"><div class="nm">Trombosi venosa, embolia polmonare · S2k AWMF 2023, ESC 2019</div>
+        <ul class="l">
+          <li><b>1ª scelta:</b> Enoxaparin (= Clexane) o Apixaban/Rivaroxaban</li>
+          <li><b>Heparin-Natrium Perfusor:</b> instabile, prima di un intervento, rischio di sanguinamento (si può fermare)</li>
+        </ul>
+        <div class="ren">Heparin-Natrium Perfusor al posto di Enoxaparin</div></div>
+      <div class="rx"><div class="nm">Dopo chirurgia valvolare, se serve bridging · ESC/EACTS 2021</div>
+        <div class="prep" style="color:var(--ink)">Heparin-Natrium o Enoxaparin, inizio 12–24 h dopo l'OP</div></div>
+      <div class="rx"><div class="nm">Enoxaparin · Fachinfo</div>
+        <ul class="l">
+          <li>1 mg/kg s.c. 1-0-1 = <b data-c="enox"></b> per dose</li>
+          <li><b>Nessun massimo</b> per trombosi ed embolia · 80 mg è il limite del reparto</li>
+          <li>STEMI: max. 100 mg per le prime 2 dosi · ≥ 75 anni: 0,75 mg/kg, max. 75 mg</li>
+        </ul>
+        <div class="ren">1 mg/kg s.c. 1-0-0 · CrCl &lt; 15 ml/min: non raccomandato</div></div>
+      <div class="rx"><div class="nm">Heparin-Natrium</div>
+        <ul class="l">
+          <li>Perfusor (S2k): bolo 80 IE/kg, poi 15–20 IE/kg/h secondo pTT</li>
+          <li>s.c. (ACCP 2008, Fachinfo Braun): 333 IE/kg, poi 250 IE/kg 2×/Tag · seconda scelta</li>
+        </ul>
+        <div class="ren same">invariato</div></div>
     </div>
   </div>
 </section>
@@ -2431,6 +2454,7 @@ tr.flr td{border-top:0;padding-top:0}
     hepDn3:function(w){return '−'+n(3*w/500,1)+' ml/h';},
     hepSC1:function(w){var d=r(333*w,500);return n(d)+' IE = '+n(d/25000,2)+' ml';},
     hepSC2:function(w){var d=r(250*w,500);return n(d)+' IE = '+n(d/25000,2)+' ml';},
+    hepSCd:function(w){return n(2*r(250*w,500))+' IE/Tag';},
     hep12:function(w){return n(r(12*w,50))+' IE/h = '+n(r(12*w,50)/500,1)+' ml/h';},
     enoxB:function(w){var d=Math.min(r(w,10),80);return n(d)+' mg'+(w>85?' (max. reparto)':'');},
     ppsb25:function(w){return n(Math.min(r(25*w,250),2500))+' IE';},
@@ -2532,7 +2556,7 @@ tr.flr td{border-top:0;padding-top:0}
     ['Prednisolon (allergia cutanea)','100 mg e.v. in 100 ml NaCl 0,9 % in 15 Min.','invariato',0,'ips'],
     ['Dobutamina','2,5–10 µg/kg/min (250 mg/50 ml)','invariata',0,'hzv','dobu'],
     ['Heparin-Natrium Perfusor','25.000 IE/50 ml · profilassi 400 IE/h = 0,8 ml/h · post-OP 12 IE/kg/h senza bolo · TVP/EP bolo 80 IE/kg + 18 IE/kg/h · pausa 6 h','invariato (preferito)',0,'ak','hep12'],
-    ['Heparin-Natrium s.c.','profilassi 5.000 IE per dose 1-1-1 · terap. 7.500 IE per dose 1-1-1, poi secondo pTT · TVP/EP 333 IE/kg, poi 250 IE/kg per dose 1-0-1 · pausa 6 h','invariato',0,'ak'],
+    ['Heparin-Natrium s.c.','profilassi 5.000 IE per dose 1-1-1 · terap. (TVP/EP) 1ª dose 333 IE/kg, poi 250 IE/kg per dose, 2 dosi/Tag · pausa 6 h','invariato',0,'ak'],
     ['Rivaroxaban (Xarelto)','VHF 20 mg 1-0-0 con il pasto · KHK + pAVK 2,5 mg 1-0-1 + ASS','VHF: CrCl 15–49: 15 mg 1-0-0 · < 15: non dare',1,'ak'],
     ['Esmololo','bolo 0,5 mg/kg · 50–300 µg/kg/min','invariato',0,'sam','esm'],
     ['Etomidato','sedazione 0,1 mg/kg · cardioversione 0,15 mg/kg · RSI 0,3 mg/kg (2 mg/ml)','invariato',0,'sed'],
