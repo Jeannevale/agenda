@@ -1051,7 +1051,7 @@ tr.flr td{border-top:0;padding-top:0}
         <li>Globo vescicale o catetere ostruito → Blasenscan</li>
         <li>Agitazione → <a class="x" href="#delir">Delir</a> · astinenza alcol, nicotina, Benzodiazepin → <a class="x" href="#ast">Astinenza</a></li>
         <li>Ipossia, ipercapnia (versamento pleurico, atelettasia, pneumotorace) → SpO₂, BGA, Rx torace</li>
-        <li>Ipoglicemia → Glucose 40 % 20 ml i.v. (alcolista: prima Thiamin)</li>
+        <li>Ipoglicemia → Glucose 40 % 20 ml i.v. (alcolista: anche <button type="button" class="gl" data-gl="thia" aria-haspopup="dialog">Thiamin</button>, senza ritardare il Glucose)</li>
         <li>Brivido, febbre</li>
         <li>Ipervolemia → peso rispetto al basale, edemi</li>
       </ul>
@@ -2028,7 +2028,7 @@ tr.flr td{border-top:0;padding-top:0}
       <h3>Riconoscere</h3>
       <p>6–24 Std. dopo l'ultimo bicchiere: tremore, sudore, tachicardia, ipertensione, agitazione. 24–48 Std.: convulsioni. 48–72 Std.: Delirium tremens (allucinazioni, disorientamento).</p>
       <p>Convulsione o Delirium tremens → Oberarzt + Intensiv.</p>
-      <p><b>Thiamin prima di qualsiasi Glucose</b> (Wernicke).</p>
+      <p><b><button type="button" class="gl pl" data-gl="thia" aria-haspopup="dialog">Thiamin</button> prima di qualsiasi Glucose</b> (Wernicke).</p>
     </div>
 
     <div class="blk">
@@ -2047,7 +2047,7 @@ tr.flr td{border-top:0;padding-top:0}
       <div class="rx"><div class="nm">Clonidin (Catapresan 0,15 mg/1 ml)</div><div class="dose">75 µg i.v. in 5 Min.</div>
         <div class="prep">1 Amp. ad 10 ml NaCl 0,9 % (15 µg/ml) → 5 ml · per ipertensione e tachicardia · no con FC &lt; 50 o AV-Block · attenzione con Betablocker</div>
         <div class="ren">dose singola ok · ripetuta: metà</div></div>
-      <div class="rx"><div class="nm">Thiamin (Vitamin B1 100 mg/2 ml)</div><div class="dose">100 mg i.v. 1-1-1</div>
+      <div class="rx"><div class="nm"><button type="button" class="gl pl" data-gl="thia" aria-haspopup="dialog">Thiamin (Vitamin B1 100 mg/2 ml)</button></div><div class="dose">100 mg i.v. 1-1-1</div>
         <div class="prep">in 100 ml NaCl 0,9 % in 30 Min. · per 3 Tage, poi 100 mg p.o. 1-0-0</div>
         <div class="ren same">invariato</div></div>
       <div class="rx"><div class="nm">Allucinazioni: Haloperidol (Haldol Tropfen 2 mg/ml)</div><div class="dose">1 mg p.o. = 10 Tropfen</div>
@@ -2579,7 +2579,7 @@ tr.flr td{border-top:0;padding-top:0}
     ['Risperidon (Risperdal)','Delir 0,5 mg p.o. 1-0-1 · max. 2 mg/Tag','0,25 mg 1-0-1',1,'delir'],
     ['Aripiprazol (Abilify)','hypoaktives Delir 5 mg p.o. 1-0-0 · QT-neutral','unverändert',0,'delir'],
     ['Lorazepam (astinenza alcol)','1 mg s.l. a sintomi, ripeti dopo 1 Std. · i.v. 1 mg diluito 1:1','0,5 mg',1,'ast'],
-    ['Thiamin (Vitamin B1)','100 mg i.v. 1-1-1 in 100 ml NaCl 0,9 % · prima di Glucose','invariato',0,'ast'],
+    ['Thiamin (Vitamin B1)','100 mg i.v. 1-1-1 in 100 ml NaCl 0,9 % · prima di Glucose · sospetto Wernicke: 200 mg i.v. 1-1-1','invariato',0,'ast'],
     ['Nicotin-Pflaster (Nicotinell TTS)','> 20 Zig./Tag 21 mg · 10–20: 14 mg · < 10: 7 mg /24 Std.','invariato',0,'ast'],
     ['Acamprosat (Campral)','≥ 60 kg 2-2-2 Tbl. · < 60 kg 2-1-1 Tbl. · 1 Jahr','controindicato',1,'ast'],
     ['Naltrexon (Adepend)','50 mg 1-0-0 · ≥ 3 Monate · niente oppioidi','controindicato',1,'ast'],
@@ -2716,6 +2716,18 @@ tr.flr td{border-top:0;padding-top:0}
 
   /* Parole con spiegazione. Nuova parola: una voce qui + <button type="button" class="gl" data-gl="chiave" aria-haspopup="dialog">Parola</button> nel testo */
   var GL = {
+    thia:{t:'Thiamin (Vitamin B1)', h:
+      '<p><b>Dalla subito, senza misurare il livello:</b> il risultato arriva tardi e un valore normale non esclude la carenza.</p>'+
+      '<p><b>A chi:</b> tutti i ricoverati che bevono molto · soprattutto se mangiano poco, vomitano, sono in astinenza o ricevono Glucose.</p>'+
+      '<div class="rx"><div class="nm">Profilassi</div><div class="dose">100 mg i.v. 1-1-1</div>'+
+      '<div class="prep">in 100 ml NaCl 0,9 % in 30 Min. · 3 Tage, poi 100 mg p.o. 1-0-0 · prima i.v.: l\'alcol riduce l\'assorbimento</div><div class="ren same">invariato</div></div>'+
+      '<div class="rx"><div class="nm">Sospetto Wernicke</div><div class="dose">200 mg i.v. 1-1-1 + Oberarzt</div>'+
+      '<div class="prep">2 Amp. (4 ml) in 100 ml NaCl 0,9 % in 30 Min. · non migliora: dose più alta con l\'Oberarzt</div><div class="ren same">invariato</div></div>'+
+      '<p style="margin-top:7px"><b>Pensa a Wernicke con 1 solo segno:</b> confusione · occhi (nistagmo, visione doppia, paralisi) · andatura instabile. La triade completa è rara, il danno può restare.</p>'+
+      '<p><b>Glucose:</b> Thiamin prima o insieme · ipoglicemia grave → <b>non ritardare il Glucose</b>.</p>'+
+      '<p><b>Mg²⁺ ↓</b> → correggi, se no Thiamin funziona male.</p>'+
+      '<p><b>Rischio:</b> reazione allergica, rara → lenta, osserva.</p>'+
+      '<p class="fixbox">Carenza anche senza alcol: Furosemid ad alte dosi da tempo, dialisi, malnutrizione.</p>'},
     bupre:{t:'Buprenorphin · analgesia dal μ, col limitatore', h:
       '<p><b>Temgesic</b> (s.l., i.v.) · <b>Norspan</b> (Pflaster 7 Tage) · <b>Transtec</b> (Pflaster 3–4 Tage) · Subutex, Suboxone, Buvidal (sostituzione).</p>'+
       '<div class="tbl" style="margin:0 0 8px"><table><thead><tr><th></th><th>μ</th><th>κ</th></tr></thead><tbody><tr><td class="d">Morphin, Fentanyl</td><td class="d">accende 100 %</td><td class="d">quasi niente</td></tr><tr><td class="d">Nalbuphin</td><td class="d"><b>spegne</b></td><td class="d"><b>accende</b></td></tr><tr><td class="d">Buprenorphin</td><td class="d"><b>accende a metà</b></td><td class="d"><b>spegne</b></td></tr></tbody></table></div>'+
