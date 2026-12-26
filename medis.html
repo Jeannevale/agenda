@@ -1324,7 +1324,7 @@ tr.flr td{border-top:0;padding-top:0}
       <h3>Ipoglicemia (&lt; 4 mmol/l = 70 mg/dl)</h3>
       <div class="rx"><div class="nm">Glucosio 40 %</div><div class="dose">20–40 ml e.v. (8–16 g)</div><div class="prep">poi lava la vena con NaCl (iperosmolare)</div></div>
       <div class="rx"><div class="nm">oppure Glucosio 20 %</div><div class="dose">100 ml (20 g)</div></div>
-      <div class="rx"><div class="nm">Causa insulina o sulfonilurea</div><div class="dose">Glucosio 10 % a 100 ml/h</div><div class="prep">glicemia ogni ora</div></div>
+      <div class="rx"><div class="nm">Causa insulina o <button type="button" class="gl pl" data-gl="sulfo" aria-haspopup="dialog">sulfonilurea</button></div><div class="dose">Glucosio 10 % a 100 ml/h</div><div class="prep">glicemia ogni ora</div></div>
       <div class="rx"><div class="nm">Senza accesso venoso</div><div class="dose">GlucaGen (glucagone) 1 mg i.m.</div>
         <div class="prep">Inefficace se glicogeno esaurito (alcol, cirrosi, digiuno)</div>
         <div class="ren">dosi invariate · insulina e sulfoniluree durano di più: monitora più a lungo (sulfoniluree ≥ 24 h)</div></div>
@@ -2399,6 +2399,7 @@ tr.flr td{border-top:0;padding-top:0}
     ['Hydrocortison (Nebennierenkrise)','100 mg i.v. bolo · poi 200 mg/50 ml NaCl 0,9 % a 2,1 ml/h (24 h)','invariato',0,'lang','hyc'],
     ['Amiodaron p.o. (lungo termine)','200 mg 1-0-0 · TSH, Transaminasen, Röntgen-Thorax ogni 6 Monate','invariato',0,'lang'],
     ['Neostigmin (Ogilvie)','2 mg = 4 ml (0,5 mg/ml) i.v. in 5 min · solo Oberarzt + monitor + Atropin pronto','non dare → decompressione endoscopica',1,'cac'],
+    ['Octreotid (ipoglicemia da sulfonilurea)','50 µg s.c. ogni 6 Std. · con Oberarzt · off-label','invariato',0,'glu'],
     ['Famotidin p.o.','20 mg 1-0-1 · Ulkus 40 mg 0-0-1','20 mg 0-0-1 · Dialyse: dopo la seduta',1,'ips'],
     ['Paracetamol','1 g p.o. 1-1-1-1 · max. 4 g/Tag','intervallo ≥ 6 Std.',1,'ips'],
     ['Prednisolon (allergia cutanea)','100 mg e.v. in 100 ml NaCl 0,9 % in 15 Min.','invariato',0,'ips'],
@@ -2633,6 +2634,17 @@ tr.flr td{border-top:0;padding-top:0}
 
   /* Parole con spiegazione. Nuova parola: una voce qui + <button type="button" class="gl" data-gl="chiave" aria-haspopup="dialog">Parola</button> nel testo */
   var GL = {
+    sulfo:{t:'Sulfonilurea (Sulfonylharnstoffe)', h:
+      '<p><b>Cos\'è:</b> compresse per il diabete tipo 2: Glimepirid (Amaryl), Glibenclamid, Gliclazid.</p>'+
+      '<p><b>Come agisce:</b> chiude i canali del K⁺ delle cellule β → il pancreas libera insulina <b>anche con glicemia bassa</b>.</p>'+
+      '<p><b>Perché è pericolosa:</b> dura ≥ 24 Std. · dopo il glucosio la glicemia <b>ricade</b>.</p>'+
+      '<p><b>Rischio alto:</b> digiuno pre/post-OP, anziano, reni, alcol.</p>'+
+      '<p><b>1 ·</b> Glucose e.v., poi Glucose 10 % a 100 ml/h · stop sulfonilurea.</p>'+
+      '<p><b>2 ·</b> Glicemia ogni ora, sorveglia ≥ 24 Std. anche se sta bene.</p>'+
+      '<div class="rx"><div class="nm">3 · Ricade: Octreotid (Amp. 50 µg/1 ml)</div><div class="dose">50 µg = 1 ml s.c. ogni 6 Std.</div>'+
+      '<div class="prep">con Oberarzt · blocca il rilascio di insulina · off-label · può dare bradicardia</div>'+
+      '<div class="ren">Octreotid invariato · Glimepirid, Glibenclamid: controindicati → Insulin</div></div>'+
+      '<p class="fixbox">GlucaGen aiuta poco: stimola anche altra insulina.</p>'},
     macrogol:{t:'Macrogol · come agisce', h:
       '<p><b>Ammorbidisce</b> (osmotico): trattiene la sua acqua fino al colon.</p>'+
       '<p><b>1 ·</b> Non viene assorbito né fermentato: poco gas.</p>'+
