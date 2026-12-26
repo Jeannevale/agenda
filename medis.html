@@ -213,6 +213,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="abx" data-k="antibiotici antibiotico antibiose abx schema cefazolin flucloxacillin penicillin ampicillin unacid sulbactam piperacillin tazobac tazobactam meropenem ceftriaxon clarithromycin linezolid rifampicin daptomycin gentamicin metronidazol clindamycin vancomycin profilassi polmonite pneumonia urinario hwi addome sepsi mediastinite sternale mrsa mssa stafilococchi enterococco endocardite"><span class="k inf">Infezione</span><span class="t">Antibiotici</span><span class="s">Schemi per patogeno · dosi · GFR &lt; 30</span></button>
     <button class="tile" data-go="cac" data-k="cacca stipsi stitichezza obstipation verstopfung stuhlgang feci koprostase fecaloma lassativo abführmittel laxans movicol macrogol laxoberal natriumpicosulfat bisacodyl dulcolax lactulose bifiteral glycilax glycerin zäpfchen supposta mikroklist microlax klysma einlauf clistere relistor methylnaltrexon oppioidi ogilvie"><span class="k met">Intestino</span><span class="t">Cacca</span><span class="s">Piano A · B · C · supposte · Relistor</span></button>
     <button class="tile" data-go="ueb" data-k="übelkeit uebelkeit ubelkeit nausea vomito erbrechen emesi ponv antiemetico antiemetikum ondansetron zofran dimenhydrinat vomex metoclopramid mcp paspertin dexamethason fortecortin biperiden akineton qt gastroparesi ileus oppioidi"><span class="k met">Intestino</span><span class="t">Übelkeit</span><span class="s">Cause · QTc · Ondansetron · Vomex · MCP</span></button>
+    <button class="tile" data-go="diur" data-k="diuretica diuretici diuretikum diurese edemi ödeme gewicht peso perdere peso überwässerung congestione furosemid lasix torasemid torem xipamid hydrochlorothiazid hct tiazidici spironolacton aldactone perfusor humanalbumin albumina intravascolare vuoto kapillarleck post-op"><span class="k met">Volume</span><span class="t">Diuretica</span><span class="s">Dopo HLM · combinazioni · Perfusor · albumina</span></button>
     <button class="tile" data-go="el" data-k="potassio ipokaliemia iperkaliemia ipercaliemia kcl magnesio elettroliti calcio gluconato cloruro bicarbonato insulina glucosio salbutamolo lokelma dialisi"><span class="k met">Metabolico</span><span class="t">Potassio · Magnesio</span><span class="s">Ipo- e iperkaliemia · calcio · bicarbonato</span></button>
     <button class="tile" data-go="ca" data-k="ipocalcemia calcio basso calciumgluconat calciumchlorid calcitriol rocaltrol tetania ipercalcemia calcio alto ca calcemia acqua bere rubinetto nacl calcitonina acido zoledronico zoledronato zometa denosumab xgeva prednisolone dialisi qt corto aritmia"><span class="k met">Metabolico</span><span class="t">Calcio: ipo · iper</span><span class="s">Calciumgluconat · NaCl · zoledronato</span></button>
     <button class="tile" data-go="glu" data-k="ipoglicemia iperglicemia glicemia zucchero glucosio glucagone glucagen insulina actrapid lantus glargin novorapid humalog fiasp apidra huminsulin insuman berlinsulin abasaglar toujeo levemir tresiba protaphane actraphane novomix correzione schema chetoacidosi sglt2 metformin"><span class="k met">Metabolico</span><span class="t">Glicemia</span><span class="s">Ipo · iper · Actrapid · Lantus</span></button>
@@ -1557,6 +1558,83 @@ tr.flr td{border-top:0;padding-top:0}
   </div>
 </section>
 
+<!-- ============ DIURETICA ============ -->
+<section class="page" id="diur" data-t="Diuretica">
+  <div class="ph"><h2>Diuretica</h2><span class="cat">Edemi dopo HLM</span></div>
+  <div class="grid">
+    <div class="blk alert">
+      <h3>Prima di dare il diuretico</h3>
+      <ul class="l">
+        <li><b>Obiettivo:</b> peso pre-OP, <b>−1 kg/Tag</b>. Pesa ogni mattina.</li>
+        <li><b>Urina poco o RR basso?</b> Echo: tamponamento, Low Output, ventricolo destro. Controlla il catetere.</li>
+        <li><b>Ogni giorno:</b> K⁺, Na⁺, Mg²⁺, Krea. K⁺ ≥ 4 (VHF) → <a class="x" href="#el">Potassio · Magnesio</a></li>
+        <li><b>Stop e Oberarzt:</b> RR sys &lt; 90, Na⁺ &lt; 130, K⁺ &lt; 3,5, Krea in salita con paziente asciutto.</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>Schema a gradini</h3>
+      <ol class="l">
+        <li><b>Edemi, stabile</b>
+          <div class="rx"><div class="nm">Torasemid</div>
+            <div class="dose std">10 mg p.o. 1-0-0</div>
+            <div class="ren">20 mg p.o. 1-0-0</div></div></li>
+        <li><b>Dopo 24 Std. meno di −0,5 kg, o dispnea</b> → stop Torasemid
+          <div class="rx"><div class="nm">Furosemid i.v.</div>
+            <div class="dose std">40 mg i.v. 1-0-1</div>
+            <div class="prep">4 ml (10 mg/ml) puro, lento in 2 min</div>
+            <div class="ren">80 mg i.v. 1-0-1 (8 ml in 4 min)</div></div>
+          <p><b>Funziona?</b> Na⁺ urinario dopo 2 Std. ≥ 50 mmol/l e urina ≥ 100 ml/Std. nelle prime 6 Std. Se no: raddoppia la dose.</p></li>
+        <li><b>Non basta ancora</b> → aggiungi <b>un solo</b> tiazidico, per 3 Tage
+          <div class="rx"><div class="nm">Xipamid</div>
+            <div class="dose">20 mg p.o. 1-0-0</div>
+            <div class="prep">oppure Hydrochlorothiazid 25 mg p.o. 1-0-0, mai tutti e due · effetto forte: K⁺ e Na⁺ ogni giorno</div>
+            <div class="ren">Xipamid 20 mg funziona ancora · Hydrochlorothiazid no</div></div></li>
+        <li><b>Ancora niente</b> → Perfusor + Oberarzt</li>
+      </ol>
+    </div>
+    <div class="blk">
+      <h3>Spironolacton: sì, si combina</h3>
+      <div class="rx"><div class="nm">Spironolacton</div>
+        <div class="dose">25 mg p.o. 1-0-0</div>
+        <div class="prep">con Torasemid o Furosemid, anche con Xipamid · solo se K⁺ ≤ 4,5 · tiene su il K⁺, da solo toglie poca acqua · effetto dopo 2–3 Tage</div>
+        <div class="fixbox">Con Kalinor, KCl, Ramipril o Candesartan: K⁺ ogni giorno.</div>
+        <div class="ren">non dare</div></div>
+    </div>
+    <div class="blk">
+      <h3>Furosemid Perfusor: quando</h3>
+      <ul class="l">
+        <li>2 boli da 80 mg senza effetto</li>
+        <li>RR che crolla dopo ogni bolo</li>
+        <li>serve un bilancio negativo lento e costante</li>
+      </ul>
+      <p>Di routine non è meglio dei boli. Non se è vuoto, anurico o K⁺ &lt; 3,5.</p>
+      <div class="rx"><div class="nm">Furosemid Perfusor</div>
+        <div class="dose std">bolo 40 mg i.v., poi 5 mg/Std. = 1 ml/Std.</div>
+        <div class="prep">250 mg (25 ml) ad 50 ml NaCl 0,9 % = 5 mg/ml · dopo 6 Std. urina &lt; 100 ml/Std.: 10 mg/Std. = 2 ml/Std. · di più solo con Oberarzt</div>
+        <div class="fl" data-fl="furo"></div>
+        <div class="fixbox">Linea separata: precipita con soluzioni acide (Glucose, Dobutamin, Noradrenalin, Amiodaron, Midazolam).</div>
+        <div class="ren">bolo 80 mg i.v., poi 10 mg/Std. = 2 ml/Std. · max. 20 mg/Std. con Oberarzt</div></div>
+      <p>Bilancio ogni Std. · K⁺ ogni 6 Std. · monitor. Urina ok → torna ai boli, poi Torasemid.</p>
+    </div>
+    <div class="blk">
+      <h3>Pieno di edemi, vuoto nei vasi</h3>
+      <p><b>1 · È davvero vuoto?</b> VCI &lt; 21 mm che collassa &gt; 50 %, RR o VTI salgono alzando le gambe. VCI larga e fissa = congestione: tratta quella, non dare volume.</p>
+      <p><b>2 · Vuoto:</b> pausa diuretici.</p>
+      <div class="rx"><div class="nm">Jonosteril</div>
+        <div class="dose">250 ml i.v. in 15 min</div>
+        <div class="prep">1000 ml/Std. · poi rivaluta · ripeti solo se RR o VTI salgono</div>
+        <div class="ren same">invariato · K⁺ prima</div></div>
+      <p><b>3a · Albumina normale:</b> l'albumina non serve. È capillary leak: aspetta che il liquido rientri (di solito 2–3 Tage), gambe alte, mobilizza, calze se le arterie sono buone. Poi piano: Furosemid 20 mg i.v. 1-0-1, <b>−0,5 kg/Tag</b>.</p>
+      <p><b>3b · Albumina &lt; 30 g/l</b> <span class="tag haus">reparto</span></p>
+      <div class="rx"><div class="nm">Humanalbumin 20 %</div>
+        <div class="dose">100 ml (20 g) i.v. 1×/Tag per 2 Tage</div>
+        <div class="prep">puro, 60 ml/Std. · alla fine Furosemid 40 mg i.v. se RR ok · effetto modesto e breve</div>
+        <div class="fixbox">Non con edema polmonare o scompenso: carica di volume.</div>
+        <div class="ren">volume uguale, sorveglia i polmoni · Furosemid 80 mg i.v.</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CACCA ============ -->
 <section class="page" id="cac" data-t="Cacca">
   <div class="ph"><h2>Cacca</h2><span class="cat">Stipsi · Koprostase</span></div>
@@ -2499,6 +2577,7 @@ tr.flr td{border-top:0;padding-top:0}
     clon:{d:30,r:15,u:'µg/h',a:0.75,au:'mg',v:50},
     clev:{d:2,u:'mg/h',a:25,au:'mg',v:50},
     glucagon:{d:3,u:'mg/h',a:null,au:'mg',v:null},
+    furo:{d:5,r:10,u:'mg/h',a:250,au:'mg',v:50},
     gtn:{d:1,u:'mg/h',a:50,au:'mg',v:50},
     isdn:{d:2,u:'mg/h',a:50,au:'mg',v:50},
     mida:{d:1,r:0.5,u:'mg/h',a:50,au:'mg',v:50},
@@ -2635,6 +2714,10 @@ tr.flr td{border-top:0;padding-top:0}
     ['Calciumgluconat 10 % (ipocalcemia)','bolo 20 ml in 100 ml G5 % in 10 min · Perfusor 50 ml puro ZVK a 5 ml/h','invariato',0,'ca','ca'],
     ['Calcium Sandoz forte 500 mg','ipocalcemia lieve: 1-0-1 p.o.','invariato',0,'ca'],
     ['Calcitriol (Rocaltrol)','0,25 µg 1-0-1 p.o.','preferito al colecalciferolo · controlla fosfato',1,'ca'],
+    ['Furosemid i.v. (edemi post-OP)','40 mg i.v. 1-0-1 · 4 ml puro in 2 min','80 mg i.v. 1-0-1',1,'diur'],
+    ['Furosemid Perfusor','250 mg/50 ml NaCl 0,9 % · bolo 40 mg, poi 5 mg/Std. = 1 ml/Std.','bolo 80 mg, poi 10 mg/Std. = 2 ml/Std.',1,'diur','furo'],
+    ['Xipamid','20 mg p.o. 1-0-0 per 3 Tage, con Torasemid o Furosemid','invariato, funziona ancora',0,'diur'],
+    ['Humanalbumin 20 %','100 ml i.v. 1×/Tag per 2 Tage · 60 ml/Std. · solo se albumina < 30 g/l','invariato · sorveglia i polmoni',0,'diur'],
     ['Furosemide (manca)','40 mg e.v.','80 mg e.v.',1,'nk'],
     ['Ampicillin','2 g ogni 4–8 h i.v. (endocardite 12 g/24 h)','GFR 10–19: max 2 g ogni 6 h · &lt; 10: max 1 g ogni 6 h',1,'ab2'],
     ['Ampicillin/Sulbactam (Unacid)','3 g ogni 8 h i.v.','GFR 15–29: 3 g ogni 12 h · &lt; 15: ogni 24 h',1,'ab3'],
@@ -2911,6 +2994,7 @@ tr.flr td{border-top:0;padding-top:0}
     ["tora","Torasemid|Torem","Torasemid","Diuretico dell'ansa","1 Std.","6–8 Std.","1×/Tag","20 mg/Tag (di più solo con reni malati)","K⁺ ↓, Na⁺ ↓, Mg²⁺ ↓, disidratazione, Harnsäure ↑","Spironolacton · Hydrochlorothiazid: potente, pochi giorni, K⁺ ogni giorno","<b>Furosemid: stessa classe</b>, scegline uno · Gentamicin, Vancomycin: reni e udito · Ibuprofen","DIUR"],
     ["furo","Furosemide|Furosemid|Lasix","Furosemid (Lasix)","Diuretico dell'ansa","i.v. 5 Min. · p.o. 30–60 Min.","i.v. 2 Std. · p.o. 6 Std.","i.v. dopo 2 Std. se non urina","p.o. 240 mg/Tag · i.v. a effetto, oltre 240 mg con Oberarzt","K⁺ ↓, Na⁺ ↓, Mg²⁺ ↓, disidratazione, udito (veloce)","Spironolacton · Hydrochlorothiazid: potente, pochi giorni, K⁺ ogni giorno","<b>Torasemid: stessa classe</b>, scegline uno · Gentamicin, Vancomycin: reni e udito · Ibuprofen","DIUR"],
     ["hct","Hydrochlorothiazid|HCT","Hydrochlorothiazid (HCT)","Tiazide","2 Std.","6–12 Std.","1×/Tag","25 mg/Tag","Na⁺ ↓, K⁺ ↓, BZ ↑, Harnsäure ↑, pelle sensibile al sole","Ramipril o Candesartan, Amlodipin · Torasemid: potente, K⁺ ogni giorno","Xipamid, Chlortalidon: stessa classe · Calcium + Vitamin D: Ca²⁺ ↑ · QTc-farmaci se K⁺ ↓",""],
+    ["xipa","Xipamid","Xipamid","Diuretico simile ai tiazidici","1 Std.","12–24 Std.","1×/Tag","40 mg/Tag","K⁺ ↓, Na⁺ ↓, disidratazione, BZ ↑, Harnsäure ↑","Torasemid o Furosemid: potente, pochi giorni, K⁺ ogni giorno · Spironolacton","Hydrochlorothiazid, Chlortalidon: stesso effetto, scegline uno · QTc-farmaci se K⁺ ↓",""],
     ["moxo","Moxonidin","Moxonidin","Antiipertensivo centrale","1–3 Std.","12 Std.","1-0-1","0,6 mg/Tag","bocca secca, sonnolenza, vertigine, bradicardia","Amlodipin, Ramipril o Candesartan, Diuretici","<b>Clonidin: stesso effetto</b> · Betablocker: bradicardia, togli prima il Betablocker · Benzodiazepin: sedazione",""],
     ["nitr","Nitrendipin|Bayotensin","Nitrendipin (Bayotensin akut)","Calcioantagonista (Dihydropyridin)","15–30 Min.","6–8 Std.","dopo 30 Min.","10 mg in acuto (2 Phiolen)","flush, cefalea, tachicardia, RR ↓↓","Betablocker, Ramipril o Candesartan","Amlodipin, Clevidipin: stessa classe · infarto, angina instabile: no",""],
     ["nife","Nifedipina|Nifedipin","Nifedipin s.l.","Calcioantagonista (Dihydropyridin)","5–15 Min.","4–6 Std.","non dare","non dare","RR ↓↓, tachicardia, ischemia","–","obsoleto in urgenza → Urapidil",""],
