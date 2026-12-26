@@ -549,8 +549,8 @@ tr.flr td{border-top:0;padding-top:0}
         <div class="prep">Fertigspritze 5.000 IE/0,2 ml (25.000 IE/ml) · niente pTT</div>
         <div class="ren same">invariato · scelta con CrCl &lt; 15 ml/min</div></div>
       <div class="rx"><div class="nm">Heparin-Natrium Perfusor <span class="tag haus">reparto PIT</span></div>
-        <div class="dose">400 IE/h = 2 ml/h</div>
-        <div class="prep"><b>10.000 IE/50 ml</b> NaCl 0,9 % (200 IE/ml) · niente pTT · controlla l'etichetta: con 25.000 IE/50 ml, 2 ml/h = 1.000 IE/h, cioè dose piena</div><div class="fl" data-fl="hepP"></div>
+        <div class="dose">400 IE/h = 0,8 ml/h</div>
+        <div class="prep"><b>25.000 IE/50 ml</b> (500 IE/ml) → <b>0,8 ml/h</b><br>10.000 IE/50 ml (200 IE/ml) → 2 ml/h<br>in NaCl 0,9 % · dose fissa · niente pTT</div><div class="fl" data-fl="hepP"></div>
         <div class="ren same">invariato</div></div>
     </div>
 
@@ -2244,12 +2244,12 @@ tr.flr td{border-top:0;padding-top:0}
       <p class="fixbox">Condizioni per ogni passo: Hb stabile da 24 h · nessun EK nuovo · niente melena o ematemesi · emodinamica stabile.</p>
       <ol class="steps">
         <li><div class="nm">24 h dopo l'emostasi: profilassi</div>
-          <div class="dose">Heparin-Perfusor 400 IE/h = 2 ml/h <span class="tag haus">reparto</span></div>
-          <div class="prep"><b>10.000 IE/50 ml</b> NaCl 0,9 % (200 IE/ml) · controlla l'etichetta: con 25.000 IE/50 ml sarebbe dose piena</div>
+          <div class="dose">Heparin-Perfusor 400 IE/h = 0,8 ml/h <span class="tag haus">reparto</span></div>
+          <div class="prep"><b>25.000 IE/50 ml</b> (500 IE/ml) → <b>0,8 ml/h</b><br>10.000 IE/50 ml (200 IE/ml) → 2 ml/h</div>
           <div class="ren same">invariato</div></li><div class="fl" data-fl="hepP"></div>
         <li><div class="nm">Tag 3 (72 h): dose piena</div>
           <div class="dose">Heparin 12 IE/kg/h = <span class="c" data-c="hep12"></span> · senza bolo</div>
-          <div class="prep"><b>nuova siringa: 25.000 IE/50 ml</b> NaCl 0,9 % (500 IE/ml) · pTT dopo 6 h · target 40–50 s, bioprotesi 50–60 s <span class="tag haus">reparto</span></div><div class="fl" data-fl="hep12"></div>
+          <div class="prep"><b>25.000 IE/50 ml</b> NaCl 0,9 % (500 IE/ml) · pTT dopo 6 h · target 40–50 s, bioprotesi 50–60 s <span class="tag haus">reparto</span></div><div class="fl" data-fl="hep12"></div>
           <div class="ren same">invariato</div></li>
         <li><div class="nm">Dopo 48 h stabili: Clexane terapeutico</div>
           <div class="dose std">1 mg/kg s.c. 1-0-1 = <span class="c" data-c="enoxB"></span></div>
@@ -2457,7 +2457,7 @@ tr.flr td{border-top:0;padding-top:0}
     vload:{d:10,u:'mg/min',a:function(w){return vl(w);},au:'mg',v:function(w){return Math.ceil(vl(w)/5/250)*250;}},
     vmaint:{d:30,r:10,u:'mg/kg/24 h',a:1000,au:'mg',v:50},
     amio:{d:900,u:'mg/24 h',a:900,au:'mg',v:50},
-    hepP:{d:400,u:'IE/h',a:10000,au:'IE',v:50},
+    hepP:{d:400,u:'IE/h',a:25000,au:'IE',v:50},
     hep12:{d:12,u:'IE/kg/h',a:25000,au:'IE',v:50},
     hep18:{d:18,u:'IE/kg/h',a:25000,au:'IE',v:50},
     ins:{d:0.1,u:'IE/kg/h',a:50,au:'IE',v:50},
@@ -2531,7 +2531,7 @@ tr.flr td{border-top:0;padding-top:0}
     ['Paracetamol','1 g p.o. 1-1-1-1 · max. 4 g/Tag','intervallo ≥ 6 Std.',1,'ips'],
     ['Prednisolon (allergia cutanea)','100 mg e.v. in 100 ml NaCl 0,9 % in 15 Min.','invariato',0,'ips'],
     ['Dobutamina','2,5–10 µg/kg/min (250 mg/50 ml)','invariata',0,'hzv','dobu'],
-    ['Heparin-Natrium Perfusor','profilassi 400 IE/h (10.000 IE/50 ml) · terapeutica 25.000 IE/50 ml: post-OP 12 IE/kg/h senza bolo · TVP/EP bolo 80 IE/kg + 18 IE/kg/h · pausa 6 h','invariato (preferito)',0,'ak','hep12'],
+    ['Heparin-Natrium Perfusor','25.000 IE/50 ml · profilassi 400 IE/h = 0,8 ml/h · post-OP 12 IE/kg/h senza bolo · TVP/EP bolo 80 IE/kg + 18 IE/kg/h · pausa 6 h','invariato (preferito)',0,'ak','hep12'],
     ['Heparin-Natrium s.c.','profilassi 5.000 IE per dose 1-1-1 · terap. 7.500 IE per dose 1-1-1, poi secondo pTT · TVP/EP 333 IE/kg, poi 250 IE/kg per dose 1-0-1 · pausa 6 h','invariato',0,'ak'],
     ['Rivaroxaban (Xarelto)','VHF 20 mg 1-0-0 con il pasto · KHK + pAVK 2,5 mg 1-0-1 + ASS','VHF: CrCl 15–49: 15 mg 1-0-0 · < 15: non dare',1,'ak'],
     ['Esmololo','bolo 0,5 mg/kg · 50–300 µg/kg/min','invariato',0,'sam','esm'],
