@@ -92,6 +92,7 @@ ol.steps>li:first-child::before{top:0}
 #gld .gh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
 #gld .gh h2{font-size:21px}
 #gld p{margin:0 0 7px}
+#gld th{text-transform:none;font-size:14px}
 a.x{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
 
 /* home */
@@ -209,7 +210,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="lang" data-k="effetti a lungo termine cronici langzeit nebenwirkungen langzeittherapie prednisolon cortisone kortison scalare ausschleichen soppressione surrene nebennierenrinde nebenniere addison krise hydrocortison cortisol amiodaron cordarex polmone lunge fibrosi tiroide schilddrüse tsh cornea occhi fegato linezolid trombocitopenia pantoprazol magnesio b12"><span class="k ref">Riferimento</span><span class="t">Effetti a lungo termine</span><span class="s">Prednisolon scalare · Amiodaron · controlli</span></button>
     <button class="tile" data-go="pp" data-k="per piacere abitudini senza evidenza non fondate miti falso macrogol movicol acqua bicchieri"><span class="k ref">Riferimento</span><span class="t">Per piacere</span><span class="s">Abitudini sui farmaci senza evidenza</span></button>
     <button class="tile" data-go="az" data-k="farmaci elenco a-z dosi renale gfr insufficienza"><span class="k ref">Riferimento</span><span class="t">Farmaci A–Z</span><span class="s">Tutte le dosi · GFR &lt; 30</span></button>
-    <button class="tile" data-go="calc" data-k="formule formula fisiologia calcolo calcolatore bga blutgasanalyse acidosi alcalosi azidose alkalose co2 pco2 hco3 compenso winter combinata mista anion gap anionenlücke delta base excess map svr hzv cardiac index lvot vti schlagvolumen echo qtc bazett fridericia horowitz pao2 fio2 cockcroft clearance krea gfr natrium osmolalität calcium albumin oppioidi opioide potenza potenz äquivalenz equivalenza morphin piritramid dipidolor tramadol tilidin tapentadol oxycodon targin hydromorphon buprenorphin fentanyl sufentanil remifentanil nalbuphin"><span class="k ref">Riferimento</span><span class="t">Formule</span><span class="s">BGA combinata · anion gap · QTc · potenza oppioidi</span></button>
+    <button class="tile" data-go="calc" data-k="formule formula fisiologia calcolo calcolatore bga blutgasanalyse acidosi alcalosi azidose alkalose co2 pco2 hco3 compenso winter combinata mista anion gap anionenlücke delta base excess map svr hzv cardiac index lvot vti schlagvolumen echo qtc bazett fridericia horowitz pao2 fio2 cockcroft clearance krea gfr natrium osmolalität calcium albumin oppioidi opioide potenza potenz äquivalenz equivalenza morphin piritramid dipidolor tramadol tilidin tapentadol oxycodon targin hydromorphon buprenorphin fentanyl sufentanil remifentanil nalbuphin nalpain nubain temgesic norspan transtec subutex"><span class="k ref">Riferimento</span><span class="t">Formule</span><span class="s">BGA combinata · anion gap · QTc · potenza oppioidi</span></button>
   </div>
   <div class="legend">
     <span><span class="tag haus">reparto</span> standard KHC dalle tue note</span>
@@ -2264,6 +2265,7 @@ tr.flr td{border-top:0;padding-top:0}
           <tr><td class="d">Tramadol</td><td class="d">0,1</td><td class="d">100 mg</td></tr>
           <tr><td class="d">Piritramid (Dipidolor)</td><td class="d">0,7</td><td class="d">15 mg</td></tr>
           <tr><td class="d"><b>Morphin</b></td><td class="d"><b>1</b></td><td class="d"><b>10 mg</b></td></tr>
+          <tr><td class="d"><button type="button" class="gl" data-gl="nalbu" aria-haspopup="dialog">Nalbuphin</button></td><td class="d">1</td><td class="d">10 mg</td></tr>
           <tr><td class="d">Hydromorphon</td><td class="d">7</td><td class="d">1,5 mg</td></tr>
           <tr><td class="d"><button type="button" class="gl" data-gl="bupre" aria-haspopup="dialog">Buprenorphin</button></td><td class="d">30</td><td class="d">0,3 mg</td></tr>
           <tr><td class="d">Fentanyl</td><td class="d">100</td><td class="d">0,1 mg</td></tr>
@@ -2284,7 +2286,7 @@ tr.flr td{border-top:0;padding-top:0}
           <tr><td class="d"><b>Morphin p.o.</b></td><td class="d"><b>1</b></td><td class="d"><b>30 mg</b></td></tr>
           <tr><td class="d">Oxycodon (Targin)</td><td class="d">2</td><td class="d">15 mg</td></tr>
           <tr><td class="d">Hydromorphon p.o.</td><td class="d">7,5</td><td class="d">4 mg</td></tr>
-          <tr><td class="d">Buprenorphin s.l. / Pflaster</td><td class="d">75</td><td class="d">0,4 mg · ca. 15 µg/h</td></tr>
+          <tr><td class="d"><button type="button" class="gl" data-gl="bupre" aria-haspopup="dialog">Buprenorphin</button> s.l. / Pflaster</td><td class="d">75</td><td class="d">0,4 mg · ca. 15 µg/h</td></tr>
           <tr><td class="d">Fentanyl Pflaster</td><td class="d">100</td><td class="d">12 µg/h</td></tr>
         </tbody>
       </table></div>
@@ -2473,6 +2475,8 @@ tr.flr td{border-top:0;padding-top:0}
     ['Amiodaron p.o. (lungo termine)','200 mg 1-0-0 · TSH, Transaminasen, Röntgen-Thorax ogni 6 Monate','invariato',0,'lang'],
     ['Neostigmin (Ogilvie)','2 mg = 4 ml (0,5 mg/ml) i.v. in 5 min · solo Oberarzt + monitor + Atropin pronto','non dare → decompressione endoscopica',1,'cac'],
     ['Octreotid (ipoglicemia da sulfonilurea)','50 µg s.c. ogni 6 Std. · con Oberarzt · off-label','invariato',0,'glu'],
+    ['Buprenorphin s.l. (Temgesic)','0,2 mg s.l. ogni 8 Std. · non se già sotto altri oppioidi','invariato, con cautela',0,'calc'],
+    ['Nalbuphin (Nalpain)','0,1 mg/kg i.v. lento, max. 20 mg/dose · non con altri oppioidi','non dare',1,'calc'],
     ['Famotidin p.o.','20 mg 1-0-1 · Ulkus 40 mg 0-0-1','20 mg 0-0-1 · Dialyse: dopo la seduta',1,'ips'],
     ['Paracetamol','1 g p.o. 1-1-1-1 · max. 4 g/Tag','intervallo ≥ 6 Std.',1,'ips'],
     ['Prednisolon (allergia cutanea)','100 mg e.v. in 100 ml NaCl 0,9 % in 15 Min.','invariato',0,'ips'],
@@ -2707,15 +2711,27 @@ tr.flr td{border-top:0;padding-top:0}
 
   /* Parole con spiegazione. Nuova parola: una voce qui + <button type="button" class="gl" data-gl="chiave" aria-haspopup="dialog">Parola</button> nel testo */
   var GL = {
-    bupre:{t:'Buprenorphin · agonista e antagonista', h:
-      '<p><b>Recettore μ:</b> agonista <b>parziale</b> → analgesia forte, ma con un tetto per la depressione respiratoria.</p>'+
-      '<p><b>Recettore κ:</b> antagonista.</p>'+
-      '<p><b>Si lega fortissimo a μ</b> e scaccia gli altri oppioidi:</p>'+
-      '<p><b>1 ·</b> Paziente già sotto Morphin, Oxycodon, Fentanyl → può scatenare <b>astinenza</b>.</p>'+
-      '<p><b>2 ·</b> Paziente già sotto Buprenorphin → gli altri oppioidi possono funzionare meno.</p>'+
-      '<p><b>3 ·</b> Naloxon lo antagonizza male: servono dosi più alte e ripetute.</p>'+
-      '<p class="fixbox">Pflaster prima dell\'OP: non toglierlo da sola → Anestesia.</p>'+
-      '<p><b>Anche Nalbuphin</b> è misto, ma al contrario: agonista κ, antagonista μ.</p>'},
+    bupre:{t:'Buprenorphin · analgesia dal μ, col limitatore', h:
+      '<p><b>Temgesic</b> (s.l., i.v.) · <b>Norspan</b> (Pflaster 7 Tage) · <b>Transtec</b> (Pflaster 3–4 Tage) · Subutex, Suboxone, Buvidal (sostituzione).</p>'+
+      '<div class="tbl" style="margin:0 0 8px"><table><thead><tr><th></th><th>μ</th><th>κ</th></tr></thead><tbody><tr><td class="d">Morphin, Fentanyl</td><td class="d">accende 100 %</td><td class="d">quasi niente</td></tr><tr><td class="d">Nalbuphin</td><td class="d"><b>spegne</b></td><td class="d"><b>accende</b></td></tr><tr><td class="d">Buprenorphin</td><td class="d"><b>accende a metà</b></td><td class="d"><b>spegne</b></td></tr></tbody></table></div>'+
+      '<p><b>μ</b> (μ2): analgesia forte, <b>respiro ↓</b>, stipsi · <b>κ</b>: analgesia, sedazione, disforia, respiro quasi intatto.</p>'+
+      '<p><b>Tetto:</b> agonista parziale → oltre una certa dose il respiro non peggiora più. L\'analgesia alle dosi abituali resta forte.</p>'+
+      '<p><b>Affinità altissima:</b> scaccia gli altri oppioidi e si stacca lento.</p>'+
+      '<p><b>Già sotto Morphin, Oxycodon, Fentanyl</b> → può scatenare astinenza.</p>'+
+      '<p><b>Già sotto Buprenorphin</b> → gli altri oppioidi possono funzionare meno · Naloxon lo antagonizza male.</p>'+
+      '<p><b>Quando:</b> dolore cronico, Pflaster, reni malati, sostituzione.</p>'+
+      '<div class="rx"><div class="nm">Buprenorphin s.l.</div><div class="dose">0,2 mg s.l. ogni 8 Std.</div><div class="prep">non deglutire · mai con Benzodiazepin senza sorveglianza: il tetto non protegge</div><div class="ren">invariato, con cautela</div></div>'+
+      '<p class="fixbox">Pflaster prima dell\'OP: non toglierlo da sola → Anestesia.</p>'},
+    nalbu:{t:'Nalbuphin · analgesia dal κ, freno sul μ', h:
+      '<p><b>Nalpain, Nubain</b> (10 mg/ml) · solo iniezione, dura 3–6 Std.</p>'+
+      '<div class="tbl" style="margin:0 0 8px"><table><thead><tr><th></th><th>μ</th><th>κ</th></tr></thead><tbody><tr><td class="d">Morphin, Fentanyl</td><td class="d">accende 100 %</td><td class="d">quasi niente</td></tr><tr><td class="d">Nalbuphin</td><td class="d"><b>spegne</b></td><td class="d"><b>accende</b></td></tr><tr><td class="d">Buprenorphin</td><td class="d"><b>accende a metà</b></td><td class="d"><b>spegne</b></td></tr></tbody></table></div>'+
+      '<p><b>μ</b> (μ2): analgesia forte, <b>respiro ↓</b>, stipsi · <b>κ</b>: analgesia, sedazione, disforia, respiro quasi intatto.</p>'+
+      '<p><b>Fine intervento:</b> scaccia Fentanyl dal μ → <b>il respiro riparte</b> · accende il κ → <b>resta parte dell\'analgesia</b>.</p>'+
+      '<p><b>Naloxon</b> invece spegne tutto: a dosi alte torna il dolore, con tachicardia e ipertensione.</p>'+
+      '<p><b>Tetto:</b> per il respiro, ma anche per l\'analgesia → non basta per dolore molto forte.</p>'+
+      '<p><b>Dopo Nalbuphin</b> Fentanyl e Morphin funzionano meno per alcune ore.</p>'+
+      '<div class="rx"><div class="nm">Nalbuphin i.v.</div><div class="dose">0,1 mg/kg i.v. lento, max. 20 mg/dose</div><div class="prep">controindicato: altri oppioidi, Leberschaden, grave Niereninsuffizienz · dopo oppioidi: off-label, <b>solo Anestesia</b></div><div class="ren">non dare</div></div>'+
+      '<p class="fixbox">In reparto, respiro ↓ da oppioidi → Naloxon 0,1 mg i.v. ogni 2 min + chiama. Dura solo 30–60 min: sorveglia.</p>'},
     sulfo:{t:'Sulfonilurea (Sulfonylharnstoffe)', h:
       '<p><b>Cos\'è:</b> compresse per il diabete tipo 2: Glimepirid (Amaryl), Glibenclamid, Gliclazid.</p>'+
       '<p><b>Come agisce:</b> chiude i canali del K⁺ delle cellule β → il pancreas libera insulina <b>anche con glicemia bassa</b>.</p>'+
