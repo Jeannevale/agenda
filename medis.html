@@ -173,6 +173,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="dia" data-k="diarrea clostridium difficile vancomicina loperamide fidaxomicina"><span class="k inf">Infezione</span><span class="t">Diarrea · C. diff</span><span class="s">Vanco p.o. · loperamide</span></button>
     <button class="tile" data-go="abx" data-k="antibiotici antibiotico antibiose abx schema cefazolin flucloxacillin penicillin ampicillin unacid sulbactam piperacillin tazobac tazobactam meropenem ceftriaxon clarithromycin linezolid rifampicin daptomycin gentamicin metronidazol clindamycin vancomycin profilassi polmonite pneumonia urinario hwi addome sepsi mediastinite sternale mrsa mssa stafilococchi enterococco endocardite"><span class="k inf">Infezione</span><span class="t">Antibiotici</span><span class="s">Schemi per patogeno · dosi · GFR &lt; 30</span></button>
     <button class="tile" data-go="cac" data-k="cacca stipsi stitichezza obstipation verstopfung stuhlgang feci koprostase fecaloma lassativo abführmittel laxans movicol macrogol laxoberal natriumpicosulfat bisacodyl dulcolax lactulose bifiteral glycilax glycerin zäpfchen supposta mikroklist microlax klysma einlauf clistere relistor methylnaltrexon oppioidi ogilvie"><span class="k met">Intestino</span><span class="t">Cacca</span><span class="s">Piano A · B · C · supposte · Relistor</span></button>
+    <button class="tile" data-go="ueb" data-k="übelkeit uebelkeit ubelkeit nausea vomito erbrechen emesi ponv antiemetico antiemetikum ondansetron zofran dimenhydrinat vomex metoclopramid mcp paspertin dexamethason fortecortin biperiden akineton qt gastroparesi ileus oppioidi"><span class="k met">Intestino</span><span class="t">Übelkeit</span><span class="s">Cause · QTc · Ondansetron · Vomex · MCP</span></button>
     <button class="tile" data-go="el" data-k="potassio ipokaliemia iperkaliemia ipercaliemia kcl magnesio elettroliti calcio gluconato cloruro bicarbonato insulina glucosio salbutamolo lokelma dialisi"><span class="k met">Metabolico</span><span class="t">Potassio · Magnesio</span><span class="s">Ipo- e iperkaliemia · calcio · bicarbonato</span></button>
     <button class="tile" data-go="ca" data-k="ipocalcemia calcio basso calciumgluconat calciumchlorid calcitriol rocaltrol tetania ipercalcemia calcio alto ca calcemia nacl calcitonina acido zoledronico zoledronato zometa denosumab xgeva prednisolone dialisi qt corto aritmia"><span class="k met">Metabolico</span><span class="t">Calcio: ipo · iper</span><span class="s">Calciumgluconat · NaCl · zoledronato</span></button>
     <button class="tile" data-go="glu" data-k="ipoglicemia iperglicemia glicemia zucchero glucosio glucagone glucagen insulina actrapid lantus glargin novorapid humalog fiasp apidra huminsulin insuman berlinsulin abasaglar toujeo levemir tresiba protaphane actraphane novomix correzione schema chetoacidosi sglt2 metformin"><span class="k met">Metabolico</span><span class="t">Glicemia</span><span class="s">Ipo · iper · Actrapid · Lantus</span></button>
@@ -1515,6 +1516,62 @@ tr.flr td{border-top:0;padding-top:0}
   </div>
 </section>
 
+<!-- ============ UEBELKEIT ============ -->
+<section class="page" id="ueb" data-t="Übelkeit">
+  <div class="ph"><h2>Übelkeit</h2><span class="cat">Nausea · vomito</span></div>
+  <div class="grid">
+    <div class="blk alert">
+      <h3>Prima del farmaco</h3>
+      <p><b>Cuore:</b> infarto inferiore, tamponamento, Low Output → ECG, PA, lattato, Echo.</p>
+      <p><b>Addome</b> disteso o dolente, niente gas, lattato ↑ → ileo o NOMI: CT Abdomen + Viszeralchirurgie, digiuno, Magensonde.</p>
+      <p><b>Neuro:</b> cefalea, vertigine nuova, deficit → <a class="x" href="#neuro">Ictus</a></p>
+      <p><b>BGA + Labor:</b> glicemia (chetoacidosi), Na⁺, Ca²⁺, Krea.</p>
+      <p><b>Farmaci:</b> oppioidi, Digitoxin/Digoxin (livello), antibiotici. Poi <a class="x" href="#cac">stipsi</a> e globo vescicale.</p>
+    </div>
+
+    <div class="blk alert">
+      <h3>QTc prima di ogni dose</h3>
+      <p>Ondansetron, Dimenhydrinat e Metoclopramid allungano il QT, come Amiodaron, Haloperidol e Clarithromycin.</p>
+      <p><b>QTc &gt; 500 ms</b> → nessuno dei tre: cura la causa + Dexamethason.</p>
+      <p><b>Con Amiodaron</b> → solo Ondansetron, al monitor.</p>
+      <p>K⁺ ≥ 4 · Mg²⁺ correggere → <a class="x" href="#el">Potassio · Magnesio</a></p>
+    </div>
+
+    <div class="blk">
+      <h3>1 · Prima scelta</h3>
+      <div class="rx"><div class="nm">Ondansetron (Amp. 4 mg/2 ml)</div><div class="dose">4 mg i.v.</div>
+        <div class="prep">1 Amp. in 50 ml NaCl 0,9 % in 15 min = <b>200 ml/h</b> · non ripetere prima di 6 Std. · dà stipsi · Leberinsuffizienz: max. 8 mg/Tag · non con Apomorphin · con SSRI/SNRI: rischio serotoninergico</div>
+        <div class="ren same">invariato</div></div>
+      <p class="fixbox">Dopo 30 min ancora nausea → cambia classe, non ripetere lo stesso farmaco.</p>
+    </div>
+
+    <div class="blk">
+      <h3>2 · Secondo la causa</h3>
+      <div class="rx"><div class="nm">Stomaco pieno, gastroparesi: Metoclopramid (MCP, Amp. 10 mg/2 ml)</div><div class="dose"><span class="std">10 mg i.v. 1-1-1</span></div>
+        <div class="prep">puro, lento in 3 min · almeno 6 Std. tra le dosi · &lt; 60 kg: 5 mg 1-1-1 · max. 5 Tage · troppo veloce → ipotensione, acatisia · <b>no con</b> ileo meccanico, emorragia GI, Parkinson, epilessia, Phäochromozytom</div>
+        <div class="ren">16–29: 5 mg 1-1-1 (&lt; 60 kg: 2,5 mg) · ≤ 15: 2,5 mg = 0,5 ml 1-1-1 (&lt; 60 kg: 1-0-0)</div></div>
+      <div class="rx"><div class="nm">Vertigine, movimento: Dimenhydrinat (Vomex A i.v., Amp. 62 mg/10 ml)</div><div class="dose">62 mg i.v., max. 1-1-1</div>
+        <div class="prep">1 Amp. in 50 ml NaCl 0,9 % in 30 min = <b>120 ml/h</b> · seda: cautela con oppioidi, ≥ 75 J. rischio Delir · <b>no con</b> aritmie, Amiodaron, epilessia, asma acuto, Engwinkelglaukom, Restharn, MAO-Hemmer</div>
+        <div class="ren">si accumula → preferisci Ondansetron</div></div>
+    </div>
+
+    <div class="blk">
+      <h3>3 · Se non basta o QTc lungo</h3>
+      <div class="rx"><div class="nm">Dexamethason (Amp. 4 mg/1 ml)</div><div class="dose">4 mg i.v., dose singola</div>
+        <div class="prep">puro, lento in 3 min · non allunga il QT · effetto lento, dopo ore · glicemia ↑: controlla BZ per 24 Std. · non con infezione non controllata</div>
+        <div class="ren same">invariato</div></div>
+    </div>
+
+    <div class="blk">
+      <h3>Distonia da Metoclopramid</h3>
+      <p>Crampi a collo, mandibola, occhi → stop Metoclopramid.</p>
+      <div class="rx"><div class="nm">Biperiden (Akineton, Amp. 5 mg/1 ml)</div><div class="dose">2,5 mg i.v. = 0,5 ml</div>
+        <div class="prep">1 Amp. ad 10 ml NaCl 0,9 % (0,5 mg/ml) → <b>5 ml</b> lenti in 3 min, fermati appena passa · ripetibile 1× dopo 30 min · no con Engwinkelglaukom, ileo · tachicardia, confusione</div>
+        <div class="ren same">invariato, cautela</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SONDINO ============ -->
 <section class="page" id="ms" data-t="Sondino gastrico">
   <div class="ph"><h2>Sondino gastrico (Magensonde)</h2><span class="cat">Procedura</span></div>
@@ -2319,6 +2376,11 @@ tr.flr td{border-top:0;padding-top:0}
     ['Mikroklist','1 Tube 5 ml rettale','invariato',0,'cac'],
     ['Klysma salinisch (Natriumphosphat)','1 Flasche 135 ml rettale · max. 1/24 Std.','non dare',1,'cac'],
     ['Methylnaltrexon (Relistor)','38–61 kg 8 mg · 62–114 kg 12 mg s.c. ogni 48 Std.','62–114 kg: 8 mg · < 62 kg: 0,075 mg/kg',1,'cac'],
+    ['Ondansetron','4 mg in 50 ml NaCl 0,9 % in 15 min (200 ml/h) · QTc!','invariato',0,'ueb'],
+    ['Metoclopramid (MCP)','10 mg i.v. in 3 min 1-1-1 · < 60 kg: 5 mg · max. 5 Tage · QTc!','GFR 16–29: 5 mg 1-1-1 (< 60 kg: 2,5 mg) · ≤ 15: 2,5 mg 1-1-1 (< 60 kg: 1-0-0)',1,'ueb'],
+    ['Dimenhydrinat (Vomex A)','62 mg in 50 ml NaCl 0,9 % in 30 min (120 ml/h) · max. 1-1-1 · non con Amiodaron','si accumula → Ondansetron',1,'ueb'],
+    ['Dexamethason (nausea)','4 mg i.v. in 3 min, dose singola · glicemia','invariato',0,'ueb'],
+    ['Biperiden (Akineton)','distonia: 2,5 mg i.v. lento · ripetibile 1× dopo 30 min','invariato, cautela',0,'ueb'],
     ['Metformin','500 mg 1-0-1 ai pasti · dopo 1 Woche 1000 mg 1-0-1','GFR 30–44: max 1000 mg/Tag · < 30: controindicato',1,'glu'],
     ['Rifampicin','450 mg ogni 12 h p.o./i.v. (solo con protesi)','invariato (alcune Fachinfo: max 600 mg/24 h)',0,'ab2']
   ];
