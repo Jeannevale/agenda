@@ -562,7 +562,7 @@ tr.flr td{border-top:0;padding-top:0}
         <div class="ren same">invariato · scelta preferita con GFR &lt; 30</div></div>
       <div class="rx"><div class="nm">Heparin-Natrium Perfusor · trombosi venosa, embolia polmonare</div>
         <div class="dose">bolo 80 IE/kg = <span class="c" data-c="hepBol"></span> · poi 18 IE/kg/h = <span class="c" data-c="hep18"></span></div>
-        <div class="prep">Perfusor <b>25.000 IE/50 ml</b> NaCl 0,9 % (500 IE/ml) · bolo da Heparin-Natrium 25.000 IE/5 ml (5.000 IE/ml) e.v. · pTT target 60–80 s</div><div class="fl" data-fl="hep18"></div>
+        <div class="prep">Perfusor <b>25.000 IE/50 ml</b> NaCl 0,9 % (500 IE/ml) · bolo dallo stesso Perfusor · pTT target 60–80 s</div><div class="fl" data-fl="hep18"></div>
         <div class="ren same">invariato</div></div>
       <h3 style="margin-top:8px">Adeguare dopo ogni pTT</h3>
       <div class="tbl"><table>
@@ -2425,7 +2425,7 @@ tr.flr td{border-top:0;padding-top:0}
     npS:function(w){return n(0.3*w)+' µg/min = '+n(0.015*w,1)+' ml/h';},
     npM:function(w){return n(3*w)+' µg/min = '+n(0.15*w,1)+' ml/h';},
     hep18:function(w){var d=r(18*w,50);return n(d)+' IE/h = '+n(d/500,1)+' ml/h';},
-    hepBol:function(w){var d=r(80*w,500);return n(d)+' IE = '+n(d/5000,1)+' ml';},
+    hepBol:function(w){var d=r(80*w,500);return n(d)+' IE = '+n(d/500,1)+' ml';},
     hepUp:function(w){return '+'+n(2*w/500,1)+' ml/h';},
     hepDn:function(w){return '−'+n(2*w/500,1)+' ml/h';},
     hepDn3:function(w){return '−'+n(3*w/500,1)+' ml/h';},
