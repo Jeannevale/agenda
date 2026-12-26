@@ -139,6 +139,18 @@ body.flow .fl{display:flex}
 .fl .fi{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .fl input{width:4.4em;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--surface);color:var(--ink);font-family:var(--f-mono);font-weight:600;font-size:15px;text-align:right}
 .fl input.ed{border-color:var(--add)}
+#calc .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px 12px;margin:8px 0}
+#calc .fc label,#calc .fc .lb{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+#calc .fc>span:last-child{display:flex;align-items:center;gap:5px}
+#calc .fc input{width:4.6em;border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-weight:600;font-size:16px;text-align:right}
+#calc .u{font-size:12.5px;color:var(--muted)}
+#calc .fu{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:7px 7px;font-size:12.5px;font-weight:600;color:var(--add)}
+#calc .fo2:not(:empty){margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--add-bg)}
+#calc .fr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+#calc .fr b{font-family:var(--f-mono);font-size:17px}
+#calc .fr small{color:var(--muted);font-size:12px}
+#calc .ft{margin:4px 0 0;font-size:14px}
+#calc .ft.bad{color:var(--accent)}
 .fl .u{font-size:12.5px;color:var(--muted)}
 .fl .fh{flex-basis:100%;font-size:12px;color:var(--muted)}
 tr.flr{display:none}
@@ -197,6 +209,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="lang" data-k="effetti a lungo termine cronici langzeit nebenwirkungen langzeittherapie prednisolon cortisone kortison scalare ausschleichen soppressione surrene nebennierenrinde nebenniere addison krise hydrocortison cortisol amiodaron cordarex polmone lunge fibrosi tiroide schilddrüse tsh cornea occhi fegato linezolid trombocitopenia pantoprazol magnesio b12"><span class="k ref">Riferimento</span><span class="t">Effetti a lungo termine</span><span class="s">Prednisolon scalare · Amiodaron · controlli</span></button>
     <button class="tile" data-go="pp" data-k="per piacere abitudini senza evidenza non fondate miti falso macrogol movicol acqua bicchieri"><span class="k ref">Riferimento</span><span class="t">Per piacere</span><span class="s">Abitudini sui farmaci senza evidenza</span></button>
     <button class="tile" data-go="az" data-k="farmaci elenco a-z dosi renale gfr insufficienza"><span class="k ref">Riferimento</span><span class="t">Farmaci A–Z</span><span class="s">Tutte le dosi · GFR &lt; 30</span></button>
+    <button class="tile" data-go="calc" data-k="formule formula fisiologia calcolo calcolatore bga blutgasanalyse acidosi alcalosi azidose alkalose co2 pco2 hco3 compenso winter combinata mista anion gap anionenlücke delta base excess map svr hzv cardiac index lvot vti schlagvolumen echo qtc bazett fridericia horowitz pao2 fio2 cockcroft clearance krea gfr natrium osmolalität calcium albumin"><span class="k ref">Riferimento</span><span class="t">Formule</span><span class="s">BGA combinata · anion gap · SVR · QTc · CrCl</span></button>
   </div>
   <div class="legend">
     <span><span class="tag haus">reparto</span> standard KHC dalle tue note</span>
@@ -2237,6 +2250,12 @@ tr.flr td{border-top:0;padding-top:0}
   </table></div>
 </section>
 
+<!-- ============ FORMULE ============ -->
+<section class="page" id="calc" data-t="Formule">
+  <div class="ph"><h2>Formule</h2><span class="cat">Scrivi i valori, calcola da solo</span><button class="btn" id="fclr" type="button">Svuota</button></div>
+  <div class="grid" id="fob"></div>
+</section>
+
 </main>
 
 <dialog id="gld" aria-labelledby="gld-t">
@@ -2612,7 +2631,7 @@ tr.flr td{border-top:0;padding-top:0}
   }
   var wi=document.getElementById('w');
   function setW(v){ v=parseFloat(String(v).replace(',','.')); if(!isNaN(v)&&v>=30&&v<=250){W=v; calc(); try{localStorage.setItem('hzv_w',String(v));}catch(e){}} }
-  wi.addEventListener('input',function(){setW(wi.value);});
+  wi.addEventListener('input',function(){setW(wi.value); formAll();});
   document.getElementById('k0').addEventListener('input',kcalc);
   document.getElementById('k1').addEventListener('input',kcalc);
 
@@ -2715,8 +2734,146 @@ tr.flr td{border-top:0;padding-top:0}
   }); });
   q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ var f=tiles.filter(function(t){return !t.hidden;})[0]; if(f) f.click(); } });
 
+  /* ===== Formule: campi vuoti all'inizio, mai salvati (sono valori di pazienti) ===== */
+  var FV={}, GU='mmHg', KU='µmol/l', SX='m';
+  function fz(x,d){ return Number(x).toLocaleString('it-IT',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+  function gas(x){ return GU==='kPa' ? fz(x/7.5006,1)+' kPa' : fz(x)+' mmHg'; }
+  function gasR(a,b){ return GU==='kPa' ? fz(a/7.5006,1)+'–'+fz(b/7.5006,1)+' kPa' : fz(a)+'–'+fz(b)+' mmHg'; }
+  function L(k,v,s){ return '<div class="fr"><span>'+k+'</span><b>'+v+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>'; }
+  function T(s,bad){ return '<p class="ft'+(bad?' bad':'')+'">'+s+'</p>'; }
+  function abg(v){
+    var h=v.hco3, p=v.pco2, ph=v.ph, o='', acid, e, ac, ch;
+    if(h==null) return '';
+    if(p==null||ph==null){
+      if(h<22) return L('pCO₂ attesa',gasR(1.5*h+6,1.5*h+10),'se acidosi metabolica')+T('Inserisci anche pH e pCO₂ per il risultato.');
+      if(h>26) return L('pCO₂ attesa',gasR(0.7*h+15,0.7*h+25),'se alcalosi metabolica')+T('Inserisci anche pH e pCO₂ per il risultato.');
+      return T('Inserisci anche pH e pCO₂.');
+    }
+    var phc=6.1+Math.log(h/(0.0307*p))/Math.LN10;
+    if(Math.abs(phc-ph)>0.06) return T('I tre valori non vanno insieme (pH calcolato '+fz(phc,2)+'). Ricontrolla numeri e unità della pCO₂.',1);
+    var inN = ph>=7.35&&ph<=7.45;
+    if(inN&&p>=35&&p<=45&&h>=22&&h<=26) return T('<b>Nessun disturbo visibile.</b> Controlla comunque l\'anion gap: può nasconderne due opposti.');
+    acid = ph<7.40;
+    if(acid&&h<22){
+      e=1.5*h+8; o=L('pCO₂ attesa',gasR(e-2,e+2),'misurata '+gas(p));
+      if(p>e+2) o+=T('<b>Combinata: acidosi metabolica + acidosi respiratoria.</b> Non compensa abbastanza: si sta stancando? Guarda ventilazione e sedazione.',1);
+      else if(p<e-2) o+=T('<b>Combinata: acidosi metabolica + alcalosi respiratoria.</b> Iperventila più del dovuto: sepsi, dolore, embolia?',1);
+      else o+=T('<b>Acidosi metabolica semplice</b>, compenso adeguato. Ora calcola l\'anion gap.');
+    } else if(acid&&p>45){
+      ac=24+0.1*(p-40); ch=24+0.35*(p-40);
+      o=L('HCO₃⁻ atteso',fz(ac,1)+' / '+fz(ch,1)+' mmol/l','acuta / cronica');
+      if(h<ac-2) o+=T('<b>Combinata: acidosi respiratoria + acidosi metabolica.</b>',1);
+      else if(h>ch+3) o+=T('<b>Combinata: acidosi respiratoria + alcalosi metabolica</b> (es. diuretici).',1);
+      else if(Math.abs(h-ac)<=Math.abs(h-ch)) o+=T('<b>Acidosi respiratoria acuta.</b>');
+      else o+=T('<b>Acidosi respiratoria cronica</b> – oppure acuta + alcalosi metabolica: decidi dalla storia (COPD?).');
+    } else if(!acid&&h>26){
+      e=0.7*h+20; o=L('pCO₂ attesa',gasR(e-5,e+5),'misurata '+gas(p));
+      if(p>e+5) o+=T('<b>Combinata: alcalosi metabolica + acidosi respiratoria.</b>',1);
+      else if(p<e-5) o+=T('<b>Combinata: alcalosi metabolica + alcalosi respiratoria.</b>',1);
+      else o+=T('<b>Alcalosi metabolica semplice</b>, compenso adeguato: diuretici, vomito, Magensonde, K⁺ ↓?');
+    } else if(!acid&&p<35){
+      ac=24-0.2*(40-p); ch=24-0.41*(40-p);
+      o=L('HCO₃⁻ atteso',fz(ac,1)+' / '+fz(ch,1)+' mmol/l','acuta / cronica');
+      if(h>ac+2) o+=T('<b>Combinata: alcalosi respiratoria + alcalosi metabolica.</b>',1);
+      else if(h<ch-3) o+=T('<b>Combinata: alcalosi respiratoria + acidosi metabolica.</b>',1);
+      else if(Math.abs(h-ac)<=Math.abs(h-ch)) o+=T('<b>Alcalosi respiratoria acuta.</b>');
+      else o+=T('<b>Alcalosi respiratoria cronica</b> – oppure acuta + acidosi metabolica: guarda lattato e anion gap.');
+    } else o=T('<b>Alterazione lieve</b>, non classificabile: guarda l\'anion gap e ripeti la BGA.');
+    if(inN) o+=T('pH normale ma valori alterati: compensato o combinato.');
+    return o;
+  }
+  var FO=[
+    {t:'BGA: semplice o combinata?', f:'Acidosi metabolica: pCO₂ = 1,5 × HCO₃⁻ + 8 (± 2) · alcalosi metabolica: pCO₂ = 0,7 × HCO₃⁻ + 20 (± 5) mmHg',
+     i:[['ph','pH','',6.6,7.9],['pco2','pCO₂','gas',10,150],['hco3','HCO₃⁻','mmol/l',2,60]], r:abg,
+     x:'Respiratoria, per ogni 10 mmHg di pCO₂: acidosi HCO₃⁻ +1 (acuta) / +3,5 (cronica) · alcalosi −2 / −4.'},
+    {t:'Anion gap (corretto per Albumin)', f:'Na⁺ − Cl⁻ − HCO₃⁻ · corretto: + 0,25 × (40 − Albumin g/l) · normale 8–12',
+     i:[['na','Na⁺','mmol/l',100,180],['cl','Cl⁻','mmol/l',60,150],['hco3','HCO₃⁻','mmol/l',2,60],['alb','Albumin','g/l',8,60]], r:function(v){
+       if(v.na==null||v.cl==null||v.hco3==null) return '';
+       var g=v.na-v.cl-v.hco3, c=v.alb==null?g:g+0.25*(40-v.alb), o=L('Anion gap',fz(g,1)+' mmol/l'), q;
+       o+= v.alb==null ? T('Albumin manca: se è bassa, l\'anion gap sembra falsamente normale.') : L('Corretto',fz(c,1)+' mmol/l');
+       if(c>12){
+         if(v.hco3>=24) o+=T('<b>Alto con HCO₃⁻ non basso:</b> acidosi nascosta + alcalosi metabolica.',1);
+         else { q=(c-12)/(24-v.hco3); o+=L('Delta ratio',fz(q,1),'(AG − 12) / (24 − HCO₃⁻)');
+           o+= q<1 ? T('<b>AG alto + acidosi ipercloremica</b> (es. NaCl 0,9 %, diarrea).',1) : q>2 ? T('<b>AG alto + alcalosi metabolica</b> (o acidosi respiratoria cronica).',1) : T('<b>Acidosi con AG alto:</b> lattato, chetoni, reni, intossicazione.'); }
+       } else if(v.hco3<22) o+=T('<b>Acidosi con AG normale:</b> NaCl 0,9 %, diarrea, tubuli renali – o compenso di un\'alcalosi respiratoria.');
+       return o; }},
+    {t:'Base Excess (BE)', f:'BE = 0,93 × (HCO₃⁻ − 24,4 + 14,8 × (pH − 7,40)) · normale −2 a +2',
+     i:[['ph','pH','',6.6,7.9],['hco3','HCO₃⁻','mmol/l',2,60]], r:function(v){
+       if(v.ph==null||v.hco3==null) return '';
+       var b=0.93*(v.hco3-24.4+14.8*(v.ph-7.4)); if(Math.abs(b)<0.05) b=0;
+       return L('BE',(b>0?'+':'')+fz(b,1)+' mmol/l')+T(b<-2?'<b>Mancano basi:</b> acidosi metabolica, o compenso di un\'alcalosi respiratoria cronica.':b>2?'<b>Basi in eccesso:</b> alcalosi metabolica, o compenso di un\'acidosi respiratoria cronica.':'Nessun problema metabolico evidente: pH alterato → guarda la pCO₂.'); },
+     x:'Acido o base (mmol/l) per tornare a pH 7,40 <b>dopo aver portato la pCO₂ a 40 mmHg</b>: resta solo la parte metabolica.'},
+    {t:'Emodinamica: MAP · SVR · CI', f:'MAP = (sys + 2 × dia) / 3 · SVR = (MAP − ZVD) / HZV × 80 · CI = HZV / KOF, KOF = √(cm × kg / 3600)',
+     i:[['sys','sys','mmHg',40,280],['dia','dia','mmHg',15,180],['zvd','ZVD','mmHg',0,40],['hzv','HZV','l/min',0.5,20],['cm','Altezza','cm',120,220]], r:function(v){
+       var o='', m=null;
+       if(v.sys!=null&&v.dia!=null){ if(v.dia>=v.sys) return T('dia deve essere più bassa di sys.',1); m=(v.sys+2*v.dia)/3; o+=L('MAP',fz(m)+' mmHg','target ≥ 65'); }
+       if(m!=null&&v.zvd!=null&&v.hzv!=null){ if(m<=v.zvd) return o+T('ZVD più alta della MAP: ricontrolla.',1); var s=(m-v.zvd)/v.hzv*80; o+=L('SVR',fz(s)+' dyn·s·cm⁻⁵','normale 800–1200')+T(s<800?'Bassa: vasoplegia, sepsi.':s>1200?'Alta: vasocostrizione, Low Output.':'Normale.'); }
+       if(v.hzv!=null&&v.cm!=null){ var k=Math.sqrt(v.cm*W/3600), c=v.hzv/k; o+=L('CI',fz(c,1)+' l/min/m²','KOF '+fz(k,2)+' m² con '+fz(W)+' kg')+(c<2.2?T('<b>&lt; 2,2: Low Output</b> → <a class="x" href="#hzv">Low Output</a>',1):''); }
+       return o; }, x:'Il peso è quello del campo in alto.'},
+    {t:'Echo: Schlagvolumen da LVOT-VTI', f:'SV = π × (LVOT / 2)² × VTI · HZV = SV × FC',
+     i:[['lvot','LVOT','mm',12,35],['vti','VTI','cm',3,45],['fc','FC','/min',20,250]], r:function(v){
+       if(v.lvot==null||v.vti==null) return '';
+       var s=Math.PI*Math.pow(v.lvot/20,2)*v.vti; return L('SV',fz(s)+' ml')+(v.fc!=null?L('HZV',fz(s*v.fc/1000,1)+' l/min'):''); },
+     x:'Un errore di 1 mm nel LVOT conta al quadrato. Nel VHF: media di più battiti.'},
+    {t:'QTc', f:'Fridericia = QT / ³√RR · Bazett = QT / √RR · RR = 60 / FC',
+     i:[['qt','QT','ms',200,800],['fc','FC','/min',20,250]], r:function(v){
+       if(v.qt==null||v.fc==null) return '';
+       var rr=60/v.fc, a=v.qt/Math.cbrt(rr), b=v.qt/Math.sqrt(rr);
+       return L('Fridericia',fz(a)+' ms')+L('Bazett',fz(b)+' ms')+(a>500?T('<b>&gt; 500 ms:</b> niente farmaci che allungano il QT · K⁺, Mg²⁺.',1):'')+(v.fc>90||v.fc<60?T('FC lontana da 60: usa Fridericia.'):''); }},
+    {t:'Ossigenazione (Horowitz)', f:'paO₂ / FiO₂',
+     i:[['pao2','paO₂','gas',20,650],['fio2','FiO₂','%',21,100]], r:function(v){
+       if(v.pao2==null||v.fio2==null) return '';
+       var q=v.pao2/(v.fio2/100); return L('Horowitz',fz(q)+' mmHg')+T(q<=100?'<b>≤ 100: grave.</b>':q<=200?'<b>≤ 200: moderato.</b>':q<=300?'≤ 300: lieve.':'> 300.',q<=200); }},
+    {t:'Kreatinin-Clearance (Cockcroft-Gault)', f:'(140 − età) × kg / (72 × Krea mg/dl) · donna × 0,85',
+     i:[['eta','Età','J.',18,110],['krea','Krea','krea',20,2000]], sex:1, r:function(v){
+       if(v.eta==null||v.krea==null) return '';
+       var c=(140-v.eta)*W/(72*v.krea/88.4)*(SX==='f'?0.85:1);
+       return L('CrCl',fz(c)+' ml/min','con '+fz(W)+' kg')+(c<30?T('<b>&lt; 30:</b> attiva il filtro "GFR < 30" in alto.',1):''); },
+     x:'Non vale se la Krea sta cambiando (AKI) o in dialisi. Obeso o edemi: sovrastima.'},
+    {t:'Na⁺ corretto · Osmolalità', f:'Na⁺ + 1,6 × (Glucose − 5,6) / 5,6 · Osmolalità = 2 × Na⁺ + Glucose + Harnstoff',
+     i:[['na','Na⁺','mmol/l',100,180],['glu','Glucose','mmol/l',1,90],['hst','Harnstoff','mmol/l',1,90]], r:function(v){
+       if(v.na==null||v.glu==null) return '';
+       return L('Na⁺ corretto',fz(v.na+1.6*Math.max(0,v.glu-5.6)/5.6,1)+' mmol/l')+(v.hst!=null?L('Osmolalità',fz(2*v.na+v.glu+v.hst)+' mosmol/kg','normale 280–300'):''); }},
+    {t:'Ca²⁺ corretto', f:'Ca totale + 0,02 × (40 − Albumin g/l)',
+     i:[['ca','Ca totale','mmol/l',0.8,5],['alb','Albumin','g/l',8,60]], r:function(v){
+       if(v.ca==null||v.alb==null) return '';
+       return L('Ca corretto',fz(v.ca+0.02*(40-v.alb),2)+' mmol/l','normale 2,2–2,6'); }, x:'Post-OP è più affidabile il Ca ionizzato della BGA.'}
+  ];
+  var fob=document.getElementById('fob');
+  fob.innerHTML=FO.map(function(f,k){
+    return '<div class="blk"><h3>'+f.t+'</h3><p class="prep">'+f.f+'</p><div class="fg">'+f.i.map(function(a){
+      var u = a[2]==='gas' ? '<button type="button" class="fu" data-u="gas" aria-label="Cambia unità: mmHg o kPa"></button>' : a[2]==='krea' ? '<button type="button" class="fu" data-u="krea" aria-label="Cambia unità: µmol/l o mg/dl"></button>' : '<span class="u">'+a[2]+'</span>';
+      return '<div class="fc"><label for="f'+k+a[0]+'">'+a[1]+'</label><span><input id="f'+k+a[0]+'" data-k="'+a[0]+'" type="text" inputmode="decimal" autocomplete="off" placeholder="–">'+u+'</span></div>'; }).join('')+
+      (f.sex?'<div class="fc"><span class="lb">Sesso</span><span><button type="button" class="fu" data-u="sex" aria-label="Cambia sesso"></button></span></div>':'')+
+      '</div><div class="fo2" aria-live="polite"></div>'+(f.x?'<p class="prep">'+f.x+'</p>':'')+'</div>'; }).join('');
+  function formAll(){
+    fob.querySelectorAll('.fu').forEach(function(b){ var u=b.getAttribute('data-u'); b.textContent = u==='gas'?GU : u==='krea'?KU : SX==='f'?'donna':'uomo'; });
+    fob.querySelectorAll('.blk').forEach(function(el,k){
+      var f=FO[k], v={}, bad=[];
+      f.i.forEach(function(a){
+        var t=(FV[a[0]]||'').trim(), x=t===''?null:/^-?\d+([.,]\d+)?$/.test(t)?parseFloat(t.replace(',','.')):NaN;
+        if(x!=null&&a[2]==='gas'&&GU==='kPa') x*=7.5006;
+        if(x!=null&&a[2]==='krea'&&KU==='mg/dl') x*=88.4;
+        if(x!=null&&!(x>=a[3]&&x<=a[4])){ bad.push(a[1]); x=null; }
+        v[a[0]]=x;
+      });
+      el.querySelector('.fo2').innerHTML = bad.length ? T('Controlla valore o unità: '+bad.join(', ')+'.',1) : f.r(v);
+    });
+  }
+  fob.addEventListener('input',function(ev){
+    var i=ev.target, k=i.getAttribute('data-k'); if(!k) return; FV[k]=i.value;
+    fob.querySelectorAll('input[data-k="'+k+'"]').forEach(function(o){ if(o!==i) o.value=i.value; }); formAll();
+  });
+  fob.addEventListener('click',function(ev){
+    var b=ev.target.closest('.fu'); if(!b) return; var u=b.getAttribute('data-u');
+    if(u==='gas') GU=GU==='kPa'?'mmHg':'kPa'; else if(u==='krea') KU=KU==='mg/dl'?'µmol/l':'mg/dl'; else SX=SX==='f'?'m':'f';
+    try{ localStorage.setItem('hzv_gu',GU); localStorage.setItem('hzv_ku',KU); }catch(e){} formAll();
+  });
+  document.getElementById('fclr').addEventListener('click',function(){ FV={}; SX='m'; fob.querySelectorAll('input').forEach(function(i){i.value='';}); formAll(); });
+  try{ if(localStorage.getItem('hzv_gu')==='kPa') GU='kPa'; if(localStorage.getItem('hzv_ku')==='mg/dl') KU='mg/dl'; }catch(e){}
+
   try{ var sw=localStorage.getItem('hzv_w'); if(sw){wi.value=sw; W=parseFloat(sw)||75;} if(localStorage.getItem('hzv_r')==='1') setRenal(true); if(localStorage.getItem('hzv_f')==='1') setFlow(true);}catch(e){}
-  calc(); show();
+  calc(); formAll(); show();
 })();
 </script>
 
