@@ -209,7 +209,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="lang" data-k="effetti a lungo termine cronici langzeit nebenwirkungen langzeittherapie prednisolon cortisone kortison scalare ausschleichen soppressione surrene nebennierenrinde nebenniere addison krise hydrocortison cortisol amiodaron cordarex polmone lunge fibrosi tiroide schilddrüse tsh cornea occhi fegato linezolid trombocitopenia pantoprazol magnesio b12"><span class="k ref">Riferimento</span><span class="t">Effetti a lungo termine</span><span class="s">Prednisolon scalare · Amiodaron · controlli</span></button>
     <button class="tile" data-go="pp" data-k="per piacere abitudini senza evidenza non fondate miti falso macrogol movicol acqua bicchieri"><span class="k ref">Riferimento</span><span class="t">Per piacere</span><span class="s">Abitudini sui farmaci senza evidenza</span></button>
     <button class="tile" data-go="az" data-k="farmaci elenco a-z dosi renale gfr insufficienza"><span class="k ref">Riferimento</span><span class="t">Farmaci A–Z</span><span class="s">Tutte le dosi · GFR &lt; 30</span></button>
-    <button class="tile" data-go="calc" data-k="formule formula fisiologia calcolo calcolatore bga blutgasanalyse acidosi alcalosi azidose alkalose co2 pco2 hco3 compenso winter combinata mista anion gap anionenlücke delta base excess map svr hzv cardiac index lvot vti schlagvolumen echo qtc bazett fridericia horowitz pao2 fio2 cockcroft clearance krea gfr natrium osmolalität calcium albumin"><span class="k ref">Riferimento</span><span class="t">Formule</span><span class="s">BGA combinata · anion gap · SVR · QTc · CrCl</span></button>
+    <button class="tile" data-go="calc" data-k="formule formula fisiologia calcolo calcolatore bga blutgasanalyse acidosi alcalosi azidose alkalose co2 pco2 hco3 compenso winter combinata mista anion gap anionenlücke delta base excess map svr hzv cardiac index lvot vti schlagvolumen echo qtc bazett fridericia horowitz pao2 fio2 cockcroft clearance krea gfr natrium osmolalität calcium albumin oppioidi opioide potenza potenz äquivalenz equivalenza morphin piritramid dipidolor tramadol tilidin tapentadol oxycodon targin hydromorphon buprenorphin fentanyl sufentanil remifentanil nalbuphin"><span class="k ref">Riferimento</span><span class="t">Formule</span><span class="s">BGA combinata · anion gap · QTc · potenza oppioidi</span></button>
   </div>
   <div class="legend">
     <span><span class="tag haus">reparto</span> standard KHC dalle tue note</span>
@@ -2254,6 +2254,45 @@ tr.flr td{border-top:0;padding-top:0}
 <section class="page" id="calc" data-t="Formule">
   <div class="ph"><h2>Formule</h2><span class="cat">Scrivi i valori, calcola da solo</span><button class="btn" id="fclr" type="button">Svuota</button></div>
   <div class="grid" id="fob"></div>
+  <div class="grid" id="opi" style="margin-top:10px">
+    <div class="blk">
+      <h3>Oppioidi · analgetische Potenz i.v.</h3>
+      <p class="prep">Morphin i.v. = 1 · dose singola equivalente a 10 mg Morphin i.v.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Oppioide</th><th>Potenza</th><th>= Morphin 10 mg i.v.</th></tr></thead>
+        <tbody>
+          <tr><td class="d">Tramadol</td><td class="d">0,1</td><td class="d">100 mg</td></tr>
+          <tr><td class="d">Piritramid (Dipidolor)</td><td class="d">0,7</td><td class="d">15 mg</td></tr>
+          <tr><td class="d"><b>Morphin</b></td><td class="d"><b>1</b></td><td class="d"><b>10 mg</b></td></tr>
+          <tr><td class="d">Hydromorphon</td><td class="d">7</td><td class="d">1,5 mg</td></tr>
+          <tr><td class="d"><button type="button" class="gl" data-gl="bupre" aria-haspopup="dialog">Buprenorphin</button></td><td class="d">30</td><td class="d">0,3 mg</td></tr>
+          <tr><td class="d">Fentanyl</td><td class="d">100</td><td class="d">0,1 mg</td></tr>
+          <tr><td class="d">Remifentanil</td><td class="d">150</td><td class="d">solo Perfusor</td></tr>
+          <tr><td class="d">Sufentanil</td><td class="d">1000</td><td class="d">0,01 mg</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fixbox"><b>Equivalenze, non dosi da dare.</b> Iniziali: Piritramid 3,75 mg i.v. lento.</p>
+    </div>
+    <div class="blk">
+      <h3>Oppioidi · p.o. e Pflaster</h3>
+      <p class="prep">Morphin p.o. = 1 · dose al giorno equivalente a 30 mg Morphin p.o. (= 10 mg i.v.)</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Oppioide</th><th>Potenza</th><th>= Morphin 30 mg p.o.</th></tr></thead>
+        <tbody>
+          <tr><td class="d">Tramadol · Tilidin/Naloxon</td><td class="d">0,1</td><td class="d">300 mg</td></tr>
+          <tr><td class="d">Tapentadol</td><td class="d">0,4</td><td class="d">75 mg</td></tr>
+          <tr><td class="d"><b>Morphin p.o.</b></td><td class="d"><b>1</b></td><td class="d"><b>30 mg</b></td></tr>
+          <tr><td class="d">Oxycodon (Targin)</td><td class="d">2</td><td class="d">15 mg</td></tr>
+          <tr><td class="d">Hydromorphon p.o.</td><td class="d">7,5</td><td class="d">4 mg</td></tr>
+          <tr><td class="d">Buprenorphin s.l. / Pflaster</td><td class="d">75</td><td class="d">0,4 mg · ca. 15 µg/h</td></tr>
+          <tr><td class="d">Fentanyl Pflaster</td><td class="d">100</td><td class="d">12 µg/h</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Cambio di oppioide:</b> calcola l'equivalente, poi inizia con il <b>50 %</b> e titola.</p>
+      <p>Max./Tag: Tramadol 400 mg · Tapentadol 500 mg.</p>
+      <div class="ren">preferisci Buprenorphin, Fentanyl o Hydromorphon (ridotto) · evita Morphin (metaboliti) · Oxycodon, Tilidin: riduci · Tramadol: ogni 12 Std., max. 200 mg/Tag, non retard · Piritramid: titola</div>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -2668,6 +2707,15 @@ tr.flr td{border-top:0;padding-top:0}
 
   /* Parole con spiegazione. Nuova parola: una voce qui + <button type="button" class="gl" data-gl="chiave" aria-haspopup="dialog">Parola</button> nel testo */
   var GL = {
+    bupre:{t:'Buprenorphin · agonista e antagonista', h:
+      '<p><b>Recettore μ:</b> agonista <b>parziale</b> → analgesia forte, ma con un tetto per la depressione respiratoria.</p>'+
+      '<p><b>Recettore κ:</b> antagonista.</p>'+
+      '<p><b>Si lega fortissimo a μ</b> e scaccia gli altri oppioidi:</p>'+
+      '<p><b>1 ·</b> Paziente già sotto Morphin, Oxycodon, Fentanyl → può scatenare <b>astinenza</b>.</p>'+
+      '<p><b>2 ·</b> Paziente già sotto Buprenorphin → gli altri oppioidi possono funzionare meno.</p>'+
+      '<p><b>3 ·</b> Naloxon lo antagonizza male: servono dosi più alte e ripetute.</p>'+
+      '<p class="fixbox">Pflaster prima dell\'OP: non toglierlo da sola → Anestesia.</p>'+
+      '<p><b>Anche Nalbuphin</b> è misto, ma al contrario: agonista κ, antagonista μ.</p>'},
     sulfo:{t:'Sulfonilurea (Sulfonylharnstoffe)', h:
       '<p><b>Cos\'è:</b> compresse per il diabete tipo 2: Glimepirid (Amaryl), Glibenclamid, Gliclazid.</p>'+
       '<p><b>Come agisce:</b> chiude i canali del K⁺ delle cellule β → il pancreas libera insulina <b>anche con glicemia bassa</b>.</p>'+
