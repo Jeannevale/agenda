@@ -82,6 +82,14 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:6px;width:24
 ol.steps>li:first-child::before{top:0}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:14px}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font-family:var(--f-mono);font-weight:600;font-size:13.5px}
+/* parole con spiegazione: grigio grassetto, tocco = scheda (testi in GL) */
+.gl{border:0;background:none;padding:4px 0;margin:-4px 0;font-weight:700;color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.gl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#gld{width:min(560px,calc(100% - 24px));max-height:80vh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:14px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+#gld::backdrop{background:rgba(10,15,22,.5)}
+#gld .gh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+#gld .gh h2{font-size:21px}
+#gld p{margin:0 0 7px}
 a.x{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
 
 /* home */
@@ -1461,7 +1469,7 @@ tr.flr td{border-top:0;padding-top:0}
       <h3>Prima di tutto</h3>
       <p>Addome (distensione, dolore, peristalsi, gas) + esplorazione rettale: ampolla piena o vuota?</p>
       <p>K⁺ ≥ 4 · Mg²⁺ correggere → <a class="x" href="#el">Potassio · Magnesio</a></p>
-      <p><b>Red flags</b> (addome disteso o dolente, vomito, niente gas, peristalsi assente, lattato ↑) → niente lassativi: CT Abdomen + Viszeralchirurgie. Pensa a NOMI e Ogilvie.</p>
+      <p><b>Red flags</b> (addome disteso o dolente, vomito, niente gas, peristalsi assente, lattato ↑) → niente lassativi: CT Abdomen + Viszeralchirurgie. Pensa a NOMI e <button type="button" class="gl" data-gl="ogilvie" aria-haspopup="dialog">Ogilvie</button>.</p>
       <p>Oppioidi (Targin, Oxycodon): ridurre.</p>
     </div>
 
@@ -2196,6 +2204,10 @@ tr.flr td{border-top:0;padding-top:0}
 
 </main>
 
+<dialog id="gld" aria-labelledby="gld-t">
+  <div class="gh"><h2 id="gld-t"></h2><button class="btn" id="gld-x" type="button" aria-label="Chiudi">✕</button></div>
+  <div id="gld-b"></div>
+</dialog>
 <script>
 (function(){
   var W = 75;
@@ -2366,6 +2378,7 @@ tr.flr td{border-top:0;padding-top:0}
     ['Prednisolon (scalare)','> 5 mg/Tag per ≥ 3 Wochen: mai stop di colpo · > 40 mg: −10 mg/Woche, 40–20 mg: −5 mg/Woche','invariato',0,'lang'],
     ['Hydrocortison (Nebennierenkrise)','100 mg i.v. bolo · poi 200 mg/50 ml NaCl 0,9 % a 2,1 ml/h (24 h)','invariato',0,'lang','hyc'],
     ['Amiodaron p.o. (lungo termine)','200 mg 1-0-0 · TSH, Transaminasen, Röntgen-Thorax ogni 6 Monate','invariato',0,'lang'],
+    ['Neostigmin (Ogilvie)','2 mg = 4 ml (0,5 mg/ml) i.v. in 5 min · solo Oberarzt + monitor + Atropin pronto','non dare → decompressione endoscopica',1,'cac'],
     ['Famotidin p.o.','20 mg 1-0-1 · Ulkus 40 mg 0-0-1','20 mg 0-0-1 · Dialyse: dopo la seduta',1,'ips'],
     ['Paracetamol','1 g p.o. 1-1-1-1 · max. 4 g/Tag','intervallo ≥ 6 Std.',1,'ips'],
     ['Prednisolon (allergia cutanea)','100 mg e.v. in 100 ml NaCl 0,9 % in 15 Min.','invariato',0,'ips'],
@@ -2597,6 +2610,33 @@ tr.flr td{border-top:0;padding-top:0}
     curId=id;
   }
   window.addEventListener('hashchange',show);
+
+  /* Parole con spiegazione. Nuova parola: una voce qui + <button type="button" class="gl" data-gl="chiave" aria-haspopup="dialog">Parola</button> nel testo */
+  var GL = {
+    ogilvie:{t:'Sindrome di Ogilvie', h:
+      '<p><b>Cos\'è:</b> colon molto dilatato <b>senza ostacolo meccanico</b> (pseudo-ostruzione acuta).</p>'+
+      '<p><b>Chi:</b> anziano, allettato, post-OP · oppioidi, anticolinergici, K⁺/Mg²⁺ ↓, sepsi.</p>'+
+      '<p><b>Segni:</b> addome disteso e timpanico in giorni · un po\' di gas o diarrea non la esclude.</p>'+
+      '<p><b>Pericolo:</b> perforazione del cieco · <b>&gt; 12 cm</b> o &gt; 6 Tage · febbre, peritonismo, lattato ↑ → chirurgia subito.</p>'+
+      '<p><b>1 ·</b> CT Abdomen + Viszeralchirurgie + Oberarzt.</p>'+
+      '<p><b>2 ·</b> Max. 48 Std.: digiuno, Magensonde, Darmrohr, mobilizza, correggi K⁺ e Mg²⁺, riduci oppioidi e anticolinergici · <b>niente lassativi</b>.</p>'+
+      '<div class="rx"><div class="nm">3 · Neostigmin (0,5 mg/ml)</div><div class="dose">2 mg = 4 ml i.v. in 5 min</div>'+
+      '<div class="prep">solo con Oberarzt, al monitor, Atropin 0,5 mg i.v. pronto · <b>no con</b> ostacolo meccanico, perforazione, bradicardia, blocco AV, ipotensione, infarto recente, broncospasmo · cautela con betabloccanti</div>'+
+      '<div class="ren">non dare → decompressione endoscopica</div></div>'+
+      '<p><b>4 ·</b> Fallisce → decompressione endoscopica, poi chirurgia.</p>'}
+  };
+  var gld=document.getElementById('gld'), glBack=null;
+  function glClose(){ if(gld.open) gld.close(); }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest ? ev.target.closest('.gl') : null;
+    if(b){ var g=GL[b.getAttribute('data-gl')]; if(!g) return;
+      glBack=b; document.getElementById('gld-t').textContent=g.t; document.getElementById('gld-b').innerHTML=g.h;
+      gld.showModal(); gld.scrollTop=0; return; }
+    if(ev.target===gld) glClose();
+  });
+  document.getElementById('gld-x').addEventListener('click',glClose);
+  gld.addEventListener('close',function(){ if(glBack) glBack.focus({preventScroll:true}); glBack=null; });
+  window.addEventListener('hashchange',glClose);
   hb.addEventListener('click',function(){var c=(location.hash||'#home').slice(1);location.hash=/^ab[1-8]$/.test(c)?'abx':'home';});
   document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){location.hash=b.getAttribute('data-go');});});
 
