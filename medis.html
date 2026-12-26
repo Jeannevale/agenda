@@ -183,6 +183,7 @@ tr.flr td{border-top:0;padding-top:0}
     <button class="tile" data-go="sed" data-k="analgosedazione sedazione etomidato etomidat propofol midazolam fentanyl esketamin ketanest noradrenalina bolo cardioversione defibrillazione shock pacing esterno transcutaneo schrittmacher digiuno nüchtern tee"><span class="k pro">Procedura</span><span class="t">Analgosedazione</span><span class="s">Pacing · cardioversione · TEE</span></button>
     <button class="tile" data-go="ak" data-k="anticoagulazione antikoagulation clexane enoxaparin enoxaparina eparina heparin heparin-natrium perfusor profilassi prophylaxe terapeutica therapeutisch ptt anti-xa hit apixaban eliquis rivaroxaban xarelto noak pausa pre operatoria intervento"><span class="k pro">Procedura</span><span class="t">Anticoagulazione</span><span class="s">Profilassi · terapeutica · Perfusor · pausa</span></button>
     <button class="tile" data-go="ms" data-k="magensonde sondino naso gastrico"><span class="k pro">Procedura</span><span class="t">Sondino gastrico</span><span class="s">Controindicazioni</span></button>
+    <button class="tile" data-go="form" data-k="formulazione formulierung darreichungsform brausetabletten brause effervescente sodio natrium edemi ödeme aszites herzinsuffizienz diuretici paracetamol metamizol novalgin fosfomycin kalinor kalium triturare zerstoßen mörsern retard magensaftresistent capsula kapsel sonda magensonde metoprololsuccinat beloc zok pantoprazol dabigatran pradaxa rivaroxaban xarelto amiodaron glucose nacl diluizione"><span class="k ref">Riferimento</span><span class="t">Formulazione</span><span class="s">Sodio nascosto · triturare · diluire</span></button>
     <button class="tile" data-go="az" data-k="farmaci elenco a-z dosi renale gfr insufficienza"><span class="k ref">Riferimento</span><span class="t">Farmaci A–Z</span><span class="s">Tutte le dosi · GFR &lt; 30</span></button>
   </div>
   <div class="legend">
@@ -851,7 +852,7 @@ tr.flr td{border-top:0;padding-top:0}
       <p>Sospetti frequenti: Metamizol, Antibiotika (β-Laktam, Vancomycin), Clopidogrel, Furosemid, Albumin/Blutprodukte, Heparin s.c. (placche nei siti d'iniezione → Thrombozyten, 4T-Score: HIT?).</p>
       <p>Togli <b>un farmaco alla volta</b> · documenta come allergia/intolleranza.</p>
       <div class="rx"><div class="nm">Metamizol sostituito da: Paracetamol</div><div class="dose">1 g p.o. 1-1-1-1</div>
-        <div class="prep">2 Tbl. da 500 mg, intervallo ≥ 6 Std. · max. 4 g/Tag · fegato: max. 2 g/Tag · scompenso: niente Brausetabletten (sodio)</div>
+        <div class="prep">2 Tbl. da 500 mg, intervallo ≥ 6 Std. · max. 4 g/Tag · fegato: max. 2 g/Tag · Herzinsuffizienz, Aszites: niente Brausetabletten (<a class="x" href="#form">sodio</a>)</div>
         <div class="ren">intervallo ≥ 6 Std.</div></div>
       <p><b>Red flags</b> (mucose, bolle, febbre, Eosinophilie, Transaminasen ↑): stop subito + Dermatologie-Konsil.</p>
     </div>
@@ -1515,6 +1516,65 @@ tr.flr td{border-top:0;padding-top:0}
       <h3>Cautele Herzchirurgie</h3>
       <p>Manipolazione rettale → reazione vagale con bradicardia.</p>
       <p>Sotto Clexane o Heparin: rischio di sanguinamento rettale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULAZIONE ============ -->
+<section class="page" id="form" data-t="Formulazione">
+  <div class="ph"><h2>Formulazione</h2><span class="cat">Trucchetti su compresse e infusioni</span></div>
+  <div class="grid">
+    <div class="blk alert">
+      <h3>Sodio nascosto</h3>
+      <p>Herzinsuffizienz, edemi, Aszites o diuretici → max. <b>2 g Natrium/Tag</b> in tutto.</p>
+      <p><b>1 Brausetablette Paracetamol</b> = 416 mg Natrium · 8/Tag = 3,3 g.</p>
+      <p><b>100 ml NaCl 0,9 %</b> = 354 mg Natrium · 4/Tag = 1,4 g.</p>
+      <p class="fixbox">Deglutisce → compresse normali, non Brause né infusione.</p>
+    </div>
+    <div class="blk">
+      <h3>Alternative con poco sodio</h3>
+      <div class="rx"><div class="nm">Paracetamol (Tbl. 500 mg)</div><div class="dose">1 g p.o. 1-1-1-1</div>
+        <div class="prep">2 Tbl. normali con acqua · max. 4 g/Tag · fegato: max. 2 g/Tag</div>
+        <div class="ren">intervallo ≥ 6 Std.</div></div>
+      <div class="rx"><div class="nm">Metamizol (Tbl. 500 mg)</div><div class="dose">1 g p.o. 1-1-1-1</div>
+        <div class="prep">2 Tbl. = 65 mg Natrium · max. 4 g/Tag</div>
+        <div class="ren">riduci la dose · niente dosi alte ripetute</div></div>
+      <div class="rx"><div class="nm">Metamizol i.v. (Amp. 1 g/2 ml)</div><div class="dose">1 g in 100 ml Glucose 5 % in 15 min = 400 ml/h</div>
+        <div class="prep">65 mg Natrium (in NaCl 0,9 %: 419 mg) · infondi subito · non mischiare con altri farmaci · no con ipotensione</div>
+        <div class="ren">riduci la dose · niente dosi alte ripetute</div></div>
+      <div class="rx"><div class="nm">Kalinor Brausetablette</div><div class="dose">1 Tbl. = 40 mmol Kalium</div>
+        <div class="prep">eccezione: senza Natrium dichiarato · sciogli in acqua, a stomaco pieno · controlla K⁺</div>
+        <div class="ren">non dare</div></div>
+    </div>
+    <div class="blk">
+      <h3>Antibiotico ricco di sodio</h3>
+      <div class="rx"><div class="nm">Fosfomycin i.v.</div><div class="dose">1 g = 320 mg Natrium</div>
+        <div class="prep">5 g 1-1-1 = 4,8 g Natrium/Tag · controlla Na⁺, K⁺ e bilancio</div>
+        <div class="ren">dose secondo CrCl</div></div>
+    </div>
+    <div class="blk alert">
+      <h3>Non triturare, non aprire</h3>
+      <div class="rx"><div class="nm">Metoprololsuccinat retard (Beloc-Zok)</div><div class="dose">47,5 mg p.o. 1-0-0</div>
+        <div class="prep">non triturare né masticare: libera tutta la dose subito → bradicardia, ipotensione</div>
+        <div class="ren same">invariato</div></div>
+      <div class="rx"><div class="nm">Pantoprazol (magensaftresistent)</div><div class="dose">40 mg p.o. 1-0-0</div>
+        <div class="prep">intera, 1 Std. prima del pasto · con la sonda: 40 mg i.v. in 10 ml NaCl 0,9 % in 2 min</div>
+        <div class="ren same">invariato</div></div>
+      <div class="rx"><div class="nm">Dabigatran (Pradaxa)</div><div class="dose">150 mg p.o. 1-0-1</div>
+        <div class="prep">non aprire la capsula, mai nella sonda: assorbimento ↑ → sanguinamento</div>
+        <div class="ren">controindicato</div></div>
+    </div>
+    <div class="blk">
+      <h3>Si può triturare</h3>
+      <div class="rx"><div class="nm">Rivaroxaban (Xarelto) · VHF</div><div class="dose">20 mg p.o. 1-0-0 con il pasto</div>
+        <div class="prep">tritura subito prima, in acqua · ok in Magensonde · a digiuno 15 e 20 mg si assorbono male</div>
+        <div class="ren">CrCl 15–29: 15 mg 1-0-0 · &lt; 15: non dare</div></div>
+    </div>
+    <div class="blk">
+      <h3>Solo in Glucose 5 %</h3>
+      <div class="rx"><div class="nm">Amiodaron (Amp. 150 mg/3 ml)</div><div class="dose">5 mg/kg in 250 ml Glucose 5 % in 30 min</div>
+        <div class="prep">mai in NaCl 0,9 % · schema → <a class="x" href="#vhf">Fibrillazione atriale</a></div>
+        <div class="ren same">invariato</div></div>
     </div>
   </div>
 </section>
@@ -2235,6 +2295,12 @@ tr.flr td{border-top:0;padding-top:0}
     ['Dimetinden','0,1 mg/kg e.v. lento','invariato',0,'ana'],
     ['Clemastin (Tavegil)','2 mg e.v. lento in 2 Min. · ripeti dopo ≥ 8 Std. · max. 4 mg/Tag · Leberinsuffizienz: controindicato','controindicato (ogni Niereninsuffizienz)',1,'ips'],
     ['Famotidin','20 mg e.v. lento in 2 Min.','10 mg',1,'ips'],
+    ['Metamizol','1 g p.o. 1-1-1-1 · i.v. 1 g in 100 ml Glucose 5 % in 15 min · max. 4 g/Tag','riduci · niente dosi alte ripetute',1,'form'],
+    ['Kalinor Brausetablette','1 Tbl. = 40 mmol Kalium, in acqua · controlla K⁺','non dare',1,'form'],
+    ['Fosfomycin i.v.','1 g = 320 mg Natrium · controlla Na⁺ e K⁺','dose secondo CrCl',1,'form'],
+    ['Metoprololsuccinat retard (Beloc-Zok)','47,5 mg 1-0-0 · non triturare','invariato',0,'form'],
+    ['Pantoprazol p.o.','40 mg 1-0-0, 1 Std. prima del pasto · non triturare','invariato',0,'form'],
+    ['Dabigatran (Pradaxa)','150 mg 1-0-1 · non aprire la capsula','controindicato',1,'form'],
     ['Famotidin p.o.','20 mg 1-0-1 · Ulkus 40 mg 0-0-1','20 mg 0-0-1 · Dialyse: dopo la seduta',1,'ips'],
     ['Paracetamol','1 g p.o. 1-1-1-1 · max. 4 g/Tag','intervallo ≥ 6 Std.',1,'ips'],
     ['Prednisolon (allergia cutanea)','100 mg e.v. in 100 ml NaCl 0,9 % in 15 Min.','invariato',0,'ips'],
