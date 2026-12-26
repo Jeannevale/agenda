@@ -84,6 +84,8 @@ ol.steps>li:first-child::before{top:0}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font-family:var(--f-mono);font-weight:600;font-size:13.5px}
 /* parole con spiegazione: grigio grassetto, tocco = scheda (testi in GL) */
 .gl{border:0;background:none;padding:4px 0;margin:-4px 0;font-weight:700;color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+/* .pl = nome di farmaco già evidente: cliccabile, ma senza stile proprio */
+.gl.pl{color:inherit;font-weight:inherit;text-decoration:none;text-align:left}
 .gl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #gld{width:min(560px,calc(100% - 24px));max-height:80vh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:14px 16px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
 #gld::backdrop{background:rgba(10,15,22,.5)}
@@ -1476,10 +1478,10 @@ tr.flr td{border-top:0;padding-top:0}
 
     <div class="blk">
       <h3>Piano A · ogni giorno</h3>
-      <div class="rx"><div class="nm">Macrogol (Movicol Beutel 13,8 g)</div><div class="dose">1 Beutel p.o. 1-0-1</div>
+      <div class="rx"><div class="nm"><button type="button" class="gl pl" data-gl="macrogol" aria-haspopup="dialog">Macrogol (Movicol Beutel 13,8 g)</button></div><div class="dose">1 Beutel p.o. 1-0-1</div>
         <div class="prep">Contiene Macrogol 3350 13,1 g + NaCl, NaHCO₃, KCl · sciogli in 125 ml Wasser · Wirkung nach 1–2 Tagen · scompenso: conta il volume</div>
         <div class="ren same">invariato</div></div>
-      <div class="rx"><div class="nm">+ Natriumpicosulfat (Laxoberal Tropfen 7,5 mg/ml)</div><div class="dose">10 Tropfen = 5 mg p.o. 0-0-1</div>
+      <div class="rx"><div class="nm"><button type="button" class="gl pl" data-gl="laxoberal" aria-haspopup="dialog">+ Natriumpicosulfat (Laxoberal Tropfen 7,5 mg/ml)</button></div><div class="dose">10 Tropfen = 5 mg p.o. 0-0-1</div>
         <div class="prep">1 Tropfen = 0,5 mg · max. 1×/Tag · Wirkung nach 10–12 Std.</div>
         <div class="ren same">invariato</div></div>
       <div class="rx"><div class="nm">oppure Bisacodyl (Dulcolax Dragées 5 mg = „Laxans 5 mg")</div><div class="dose">10 mg = 2 Dragées p.o. 0-0-1</div>
@@ -1514,7 +1516,7 @@ tr.flr td{border-top:0;padding-top:0}
       <div class="rx"><div class="nm">Klysma salinisch (Natriumphosphat, Flasche 135 ml)</div><div class="dose">1 Flasche rettale</div>
         <div class="prep">max. 1/24 Std. · Wirkung nach 5–15 Min. · no con scompenso, disidratazione, dialisi · GFR &lt; 60: cautela</div>
         <div class="ren">non dare (iperfosfatemia)</div></div>
-      <div class="rx"><div class="nm">Koprostase: Macrogol (Movicol Beutel 13,8 g)</div><div class="dose">8 Beutel in 1000 ml Wasser p.o.</div>
+      <div class="rx"><div class="nm"><button type="button" class="gl pl" data-gl="macrogol" aria-haspopup="dialog">Koprostase: Macrogol (Movicol Beutel 13,8 g)</button></div><div class="dose">8 Beutel in 1000 ml Wasser p.o.</div>
         <div class="prep">250 ml/Std. (= 2 Beutel/Std., max. nel cardiopatico) · max. 3 Tage</div>
         <div class="ren same">invariato</div></div>
       <div class="rx"><div class="nm">Da oppioidi: Methylnaltrexon (Relistor 12 mg/0,6 ml)</div><div class="dose"><span class="c" data-c="relis"></span> s.c. ogni 48 Std.</div>
@@ -2628,6 +2630,20 @@ tr.flr td{border-top:0;padding-top:0}
 
   /* Parole con spiegazione. Nuova parola: una voce qui + <button type="button" class="gl" data-gl="chiave" aria-haspopup="dialog">Parola</button> nel testo */
   var GL = {
+    macrogol:{t:'Macrogol · come agisce', h:
+      '<p><b>Ammorbidisce</b> (osmotico): trattiene la sua acqua fino al colon.</p>'+
+      '<p><b>1 ·</b> Non viene assorbito né fermentato: poco gas.</p>'+
+      '<p><b>2 ·</b> Le feci diventano più morbide e voluminose.</p>'+
+      '<p><b>3 ·</b> Il volume distende la parete → riflesso di evacuazione.</p>'+
+      '<p><b>Perché 1–2 Tage:</b> deve percorrere tutto l\'intestino e mescolarsi con le feci dure.</p>'+
+      '<p class="fixbox">Funziona preso ogni giorno, non al bisogno.</p>'},
+    laxoberal:{t:'Laxoberal · come agisce', h:
+      '<p><b>Fa contrarre il colon</b> (stimolante). Natriumpicosulfat è un profarmaco.</p>'+
+      '<p><b>1 ·</b> Passa inattivo stomaco e tenue, quasi senza essere assorbito.</p>'+
+      '<p><b>2 ·</b> Nel colon i batteri lo attivano (BHPM).</p>'+
+      '<p><b>3 ·</b> BHPM stimola la peristalsi e richiama acqua e sali nel lume → rischio K⁺ ↓.</p>'+
+      '<p><b>Perché 10–12 Std.:</b> è il viaggio fino al colon + l\'attivazione → dose la sera, effetto al mattino.</p>'+
+      '<p class="fixbox">Gli antibiotici possono indebolirlo: meno batteri che lo attivano.</p>'},
     ogilvie:{t:'Sindrome di Ogilvie', h:
       '<p><b>Cos\'è:</b> colon molto dilatato <b>senza ostacolo meccanico</b> (pseudo-ostruzione acuta).</p>'+
       '<p><b>Chi:</b> anziano, allettato, post-OP · oppioidi, anticolinergici, K⁺/Mg²⁺ ↓, sepsi.</p>'+
