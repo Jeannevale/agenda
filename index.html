@@ -1681,6 +1681,8 @@ function itemsFor(rail){
     if(au !== bu) return au - bu;
     var aa = a.alarm || Infinity, ba = b.alarm || Infinity;
     if(aa !== ba) return aa - ba;
+    /* da fare: l'ultimo aggiunto sta in cima al suo gruppo; i risultati restano in ordine di arrivo */
+    if(rail === "todo") return (b.created||0) - (a.created||0);
     return (a.created||0) - (b.created||0);
   });
   return out;
