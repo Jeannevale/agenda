@@ -2139,8 +2139,20 @@ function segniRow(urgente, senzaFretta, sole){
 }
 
 /* "!", cuore e sole: uno solo acceso alla volta */
+/* toccare questo elemento non toglie il fuoco al campo dove si scrive:
+   la tastiera resta aperta e niente si sposta */
+function tieniTastiera(el){
+  ["pointerdown", "mousedown"].forEach(function(ev){
+    el.addEventListener(ev, function(e){
+      /* i campi si toccano per scriverci; Aggiungi chiude la tastiera come sempre */
+      if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.id === "addBtn") return;
+      e.preventDefault();
+    });
+  });
+}
 function segniEsclusivi(btns){
   btns.forEach(function(b){
+    tieniTastiera(b);
     b.onclick = function(){
       var acceso = !b.classList.contains("on");
       btns.forEach(function(x){ x.classList.remove("on"); });
@@ -2930,6 +2942,9 @@ $("composeWish").appendChild(svgIcon("heart", 16, 1.9));
 $("composeSun").appendChild(svgIcon("sun", 17, 1.9));
 $("composeSun").title = t("sunHint");
 segniEsclusivi([$("composeUrg"), $("composeWish"), $("composeSun")]);
+/* anche il microfono e gli spazi vuoti fra un simbolo e l'altro */
+tieniTastiera($("composeMic"));
+tieniTastiera(document.querySelector("footer.compose .crow2"));
 $("addBtn").onclick = addFromCompose;
 $("composeMic").onclick = function(){ dictateInto($("composeText"), $("composeMic")); };
 $("composeText").addEventListener("input", function(){ autoGrow(this); });
@@ -5270,9 +5285,17 @@ function dayPickBtn(iniziale){
   b.title = t("calTitle");
   var lab = document.createElement("span"); lab.className = "daypick-lab";
   wrap.appendChild(b); wrap.appendChild(lab);
+  tieniTastiera(wrap);
 
   b.onclick = function(){
-    openSheet(function(sheet, close){
+    /* il calendario ha bisogno dello spazio della tastiera: la chiudo adesso
+       e la riapro nello stesso punto del testo appena il calendario si chiude */
+    var campo = document.activeElement;
+    if(!campo || !/^(INPUT|TEXTAREA)$/.test(campo.tagName)) campo = null;
+    if(campo) campo.blur();
+    function riprendi(){ if(campo && campo.isConnected) campo.focus({ preventScroll:true }); }
+    var foglio = openSheet(function(sheet, chiudi){
+      function close(){ chiudi(); riprendi(); }
       var h = document.createElement("h2"); h.textContent = t("todoDay");
       sheet.appendChild(h);
       var quick = document.createElement("div"); quick.className = "quickrow";
@@ -5292,6 +5315,7 @@ function dayPickBtn(iniziale){
       acts.appendChild(cn); sheet.appendChild(acts);
       function scegli(d){ cur = d; paint(); close(); }
     });
+    foglio.parentNode.addEventListener("click", function(e){ if(e.target === this) riprendi(); });
   };
   paint();
   return {
